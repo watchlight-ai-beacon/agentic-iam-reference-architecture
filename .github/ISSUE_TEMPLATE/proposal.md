@@ -1,0 +1,15 @@
+---
+name: Proposal
+about: Propose a new capability, plane change, enforcement point, or term
+labels: proposal
+---
+
+**The problem** (what the architecture does not handle today):
+
+**The proposal:**
+
+**Where it fits** (which plane, which section):
+
+**Evidence** (how organizations handle this today, without confidential details):
+
+**Maturity** (Proposed, Demonstrated, or Validated, and why):

@@ -34,7 +34,13 @@ The architecture is built in the open, one deliverable at a time, through the Ag
 
 ## Contributing
 
-Practitioners are invited to review and improve it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+No single company should write this alone. It needs the people who run identity, security, and platform programs every day: tell us where it matches what you see and where it is wrong, propose what is missing, or correct a standard that has moved. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Contributors
+
+Every accepted contribution is credited here and in the changelog entry of the version it ships in. Contributors choose how they are named (name, name and organization, or GitHub username only).
+
+- Aldo Pietropaolo, Watchlight AI (editor)
 
 ## License
 

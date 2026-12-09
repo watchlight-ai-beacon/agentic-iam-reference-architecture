@@ -14,6 +14,7 @@ Thank you for helping shape the Enterprise Agentic IAM Reference Architecture. T
 1. **Open an issue first** for anything beyond a small correction, using the template that fits. Agreeing on the change before writing it saves everyone time.
 2. **Send a pull request** for the change. Keep it to one topic.
 3. Every pull request is reviewed by the editor. Accepted changes go into the next version and are listed in the changelog.
+4. You are credited in the README and in the changelog. Say in your pull request how you want to be named: your name, your name and organization, or your GitHub username only. Your employer is never named without your say-so.
 
 ## Rules for content
 

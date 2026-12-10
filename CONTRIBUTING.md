@@ -26,7 +26,7 @@ Thank you for helping shape the Enterprise Agentic IAM Reference Architecture. T
 
 ## Terms
 
-This repository is not yet licensed. Contribution terms will be published with the license before the repository is made public. By contributing before then, you agree that Watchlight AI may include your contribution in the architecture under the license it chooses, and you confirm you have the right to contribute it.
+The architecture is licensed under [CC BY 4.0](LICENSE). By contributing, you agree that your contribution is licensed under CC BY 4.0 as part of the architecture, and you confirm you have the right to contribute it (it is your own work, or you have permission, and it does not include anything your employer or anyone else has not cleared for publication).
 
 ## Conduct
 

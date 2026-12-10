@@ -44,6 +44,12 @@ Every accepted contribution is credited here and in the changelog entry of the v
 
 ## License
 
-Not yet licensed. A license will be chosen and added before this repository is made public. Until then, all rights are reserved by Watchlight AI.
+Licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+
+You may share and adapt it, including commercially, as long as you give appropriate credit, link to the license, and indicate if changes were made. Suggested attribution:
+
+> Enterprise Agentic IAM Reference Architecture, Watchlight AI and contributors, https://www.watchlight.ai/resources/agentic-iam-reference-architecture, licensed under CC BY 4.0.
+
+"Watchlight", "Watchlight AI", and "Beacon" are trademarks of Watchlight AI and are not licensed under CC BY 4.0.
 
 Maintained by Watchlight AI. Editor: Aldo Pietropaolo.

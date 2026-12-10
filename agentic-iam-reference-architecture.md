@@ -4,6 +4,7 @@
 |---|---|
 | Status | **Working draft, version 0.1** (2026-12-09). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
 | Editor | Aldo Pietropaolo, Watchlight AI |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with credit. |
 | Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture |
 | Related | [Glossary](agentic-iam-glossary.md), [Standards mapping](standards-mapping.md) |
 

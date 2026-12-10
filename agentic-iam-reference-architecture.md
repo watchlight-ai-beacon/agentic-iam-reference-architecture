@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | **Working draft, version 0.2, unreleased** (prepared 2026-12-10; the last released version is 0.1 of 2026-12-09). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
+| Status | **Working draft, version 0.2** (2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
 | Editor | Aldo Pietropaolo, Watchlight AI. See [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made and how affiliations are disclosed. |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with credit. |
-| Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture (shows version 0.1) |
+| Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture |
 | Related | [Glossary](agentic-iam-glossary.md), [Standards mapping](standards-mapping.md), [Control catalog](control-catalog.md), [Enforcement coverage](enforcement-coverage.md), [Ownership RACI](ownership-raci.md), [Scenarios](scenarios.md), [Validation cases](validation-cases.md), [Implementation pattern using existing IAM](implementation-pattern-existing-iam.md) |
 
 *A practical, vendor-neutral architecture for extending enterprise identity infrastructure to discover, manage, authorize, and govern AI agents throughout their identity and execution lifecycles.*
@@ -308,7 +308,7 @@ Every capability can be built from patterns most enterprises already have. For e
 
 ## Changelog
 
-- **0.2 (unreleased; prepared 2026-12-10).** Working draft, not released.
+- **0.2 (2026-12-10).**
   - Product descriptions moved out of the architecture into [implementations/](implementations/README.md), with one template and review rules for every implementation; added a product-independent [implementation pattern](implementation-pattern-existing-iam.md) and [GOVERNANCE.md](GOVERNANCE.md).
   - Standards mapping re-checked against primary texts; corrected the descriptions of RFC 9700 §2.3, RFC 9396 §9, RFC 8693 §4.1, and A2A versioning; added RFC 7009, RFC 5848, RFC 8707, SSF and CAEP, MCP cancellation, and exact links for the SCIM and delegation drafts; replaced generic status labels with each publisher's designation; read the SCIM agent drafts and four individual delegation drafts; re-checked OpenID Connect (also ISO/IEC 26131:2024), SPIFFE and SPIRE, NIST, NCCoE, and OWASP entries; added the ANSI NGAC standard numbers cited by NIST SP 800-178; scoped gap statements to the documents reviewed; removed the federal naming paragraph.
   - Plane 2 separates agent identity from account type; removed the time-scale boundary between Agentic IAM and Agent Runtime Governance; added effective authority, non-amplification and aggregate limits, work that continues after the call, stopping work, evidence and outcomes, and discovery and reconciliation; added an open question on the planes.

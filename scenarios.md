@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased). Every scenario is a **Proposed** design walkthrough, not a record of a deployment. |
+| Status | Working draft, version 0.2 (2026-12-10). Every scenario is a **Proposed** design walkthrough, not a record of a deployment. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Controls | Referenced by ID from the [control catalog](control-catalog.md). Tests are in [validation cases](validation-cases.md). |
 

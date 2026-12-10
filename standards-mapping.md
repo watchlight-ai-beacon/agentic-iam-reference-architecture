@@ -4,6 +4,7 @@
 |---|---|
 | Status | Working draft, version 0.1 |
 | Status of sources checked | 2026-12-09, from primary sources (rfc-editor.org, datatracker.ietf.org, openid.net, nist.gov, pages.nist.gov, modelcontextprotocol.io, a2a-protocol.org, genai.owasp.org, iso.org, cncf.io, github.com/cedar-policy, github.com/spiffe) |
+| Links checked | 2026-12-10, every link opened and matched to its document |
 | Maintained with | [Reference architecture](agentic-iam-reference-architecture.md), [Glossary](agentic-iam-glossary.md) |
 
 This file can change without any article changing. Articles cite it; they do not copy it. Re-check status before each publication that relies on it: drafts move fast.
@@ -25,34 +26,34 @@ This file can change without any article changing. Articles cite it; they do not
 
 | Name | Identifier | Status | Current version | Primary source |
 |---|---|---|---|---|
-| OAuth 2.0 and Bearer Token Usage | RFC 6749, RFC 6750 | Ratified standard | Oct 2012 | rfc-editor.org/info/rfc6749 |
-| OAuth 2.0 Security Best Current Practice | RFC 9700 (BCP 240) | Ratified standard | Jan 2025 | rfc-editor.org/info/rfc9700 |
-| OAuth 2.0 Token Exchange | RFC 8693 | Ratified standard | Jan 2020 | rfc-editor.org/info/rfc8693 |
-| OAuth 2.0 Rich Authorization Requests | RFC 9396 | Ratified standard | May 2023 | rfc-editor.org/info/rfc9396 |
-| OpenID Connect Core | 1.0, errata set 2 | Published specification (OpenID Final) | 2023-12-15 | openid.net/specs/openid-connect-core-1_0.html |
-| SCIM 2.0 | RFC 7643, RFC 7644 (updated by later RFCs) | Ratified standard | Sep 2015 | datatracker.ietf.org/wg/scim/documents |
-| SCIM extensions for agents | individual drafts only | Internet-Draft (individual) | 2026 | datatracker.ietf.org |
-| SPIFFE | SPIFFE ID, X509-SVID, JWT-SVID, Workload API, Federation | Published specification | not versioned | github.com/spiffe/spiffe/tree/main/standards |
-| SPIRE | CNCF Graduated project | Open-source technology | graduated 2022-08-22 | cncf.io/projects/spire |
-| OpenID AuthZEN Authorization API | 1.0 | Published specification (OpenID Final) | 2026-01-11 | openid.net/specs/authorization-api-1_0.html |
-| NIST Next Generation Access Control | NIST SP 800-178; ANSI/INCITS 499, 526 | Ratified standard | SP 800-178: Oct 2016 | nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-178.pdf |
-| Cedar | cedar-policy (v4.x) | Open-source technology | 2026 | github.com/cedar-policy/cedar |
-| Model Context Protocol | spec revision 2026-07-28 | Published specification | 2026-07-28 | modelcontextprotocol.io/specification/latest |
-| Agent2Agent (A2A) | v1.0.1 | Published specification | 2026-05-26 | a2a-protocol.org/latest/specification |
-| NIST AI Risk Management Framework | NIST AI 100-1 | Ratified standard (NIST final) | Jan 2023 | nist.gov/itl/ai-risk-management-framework |
-| NIST Generative AI Profile | NIST AI 600-1 | Ratified standard (NIST final) | 2024-07-26 | nist.gov |
-| NIST Super Intelligence RMF 2.0, draft | NIST SP 2400-101 ipd | Emerging proposal (comments due 2027-02-08) | 2026-12-09 | nist.gov/news-events/news/2026/12/ |
-| NCCoE agent identity and authorization project | concept paper, initial public draft | Emerging proposal | 2026-02-05 | pages.nist.gov/nccoe-ai-identity/ |
-| OWASP Top 10 for LLM Applications | 2026 edition | Security guidance | Sep 2026 | genai.owasp.org/llm-top-10/ |
-| OWASP Top 10 for Agentic Applications | 2026 edition (ASI01 to ASI10) | Security guidance | 2025-12-09 | genai.owasp.org |
-| OWASP Agentic AI Threats and Mitigations | v1.0 | Security guidance | 2025-02-17 | genai.owasp.org |
-| ISO/IEC 42001 | 42001:2023 | Ratified standard | Dec 2023 | iso.org/standard/42001 |
-| ISO/IEC 27001 | 27001:2022 | Ratified standard | 2022 | iso.org |
-| OAuth Transaction Tokens | draft-ietf-oauth-transaction-tokens-11 | Internet-Draft (working group) | 2026-07-30 | datatracker.ietf.org |
-| OAuth Identity and Authorization Chaining Across Domains | draft-ietf-oauth-identity-chaining-17 | Internet-Draft (approved, RFC Editor queue) | 2026-07-19 | datatracker.ietf.org |
-| OAuth 2.1 | draft-ietf-oauth-v2-1-17 | Internet-Draft (working group) | 2026-10-30 | datatracker.ietf.org |
-| WIMSE architecture and related drafts | draft-ietf-wimse-arch-09 and others; no RFCs yet | Internet-Draft (working group) | Aug to Nov 2026 | datatracker.ietf.org/wg/wimse/documents |
-| Agent delegation, actor chain, attenuating tokens, evidence binding | several individual drafts | Internet-Draft (individual) | 2026 | datatracker.ietf.org |
+| OAuth 2.0 and Bearer Token Usage | RFC 6749, RFC 6750 | Ratified standard | Oct 2012 | [RFC 6749](https://www.rfc-editor.org/info/rfc6749), [RFC 6750](https://www.rfc-editor.org/info/rfc6750) |
+| OAuth 2.0 Security Best Current Practice | RFC 9700 (BCP 240) | Ratified standard | Jan 2025 | [RFC 9700](https://www.rfc-editor.org/info/rfc9700) |
+| OAuth 2.0 Token Exchange | RFC 8693 | Ratified standard | Jan 2020 | [RFC 8693](https://www.rfc-editor.org/info/rfc8693) |
+| OAuth 2.0 Rich Authorization Requests | RFC 9396 | Ratified standard | May 2023 | [RFC 9396](https://www.rfc-editor.org/info/rfc9396) |
+| OpenID Connect Core | 1.0, errata set 2 | Published specification (OpenID Final) | 2023-12-15 | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) |
+| SCIM 2.0 | RFC 7643, RFC 7644 (updated by later RFCs) | Ratified standard | Sep 2015 | [RFC 7643](https://www.rfc-editor.org/info/rfc7643), [RFC 7644](https://www.rfc-editor.org/info/rfc7644) |
+| SCIM extensions for agents | individual drafts only | Internet-Draft (individual) | 2026 | individual drafts; search [datatracker.ietf.org](https://datatracker.ietf.org/) |
+| SPIFFE | SPIFFE ID, X509-SVID, JWT-SVID, Workload API, Federation | Published specification | not versioned | [SPIFFE standards](https://github.com/spiffe/spiffe/tree/main/standards) |
+| SPIRE | CNCF Graduated project | Open-source technology | graduated 2022-08-22 | [CNCF: SPIRE](https://www.cncf.io/projects/spire/) |
+| OpenID AuthZEN Authorization API | 1.0 | Published specification (OpenID Final) | 2026-01-11 | [Authorization API 1.0](https://openid.net/specs/authorization-api-1_0.html) |
+| NIST Next Generation Access Control | NIST SP 800-178; ANSI/INCITS 499, 526 | Ratified standard | SP 800-178: Oct 2016 | [NIST SP 800-178 (PDF)](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-178.pdf) |
+| Cedar | cedar-policy (v4.x) | Open-source technology | 2026 | [cedar-policy/cedar](https://github.com/cedar-policy/cedar) |
+| Model Context Protocol | spec revision 2026-07-28 | Published specification | 2026-07-28 | [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) |
+| Agent2Agent (A2A) | v1.0.1 | Published specification | 2026-05-26 | [A2A specification](https://a2a-protocol.org/latest/specification/) |
+| NIST AI Risk Management Framework | NIST AI 100-1 | Ratified standard (NIST final) | Jan 2023 | [NIST: AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) |
+| NIST Generative AI Profile | NIST AI 600-1 | Ratified standard (NIST final) | 2024-07-26 | [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1) |
+| NIST Super Intelligence RMF 2.0, draft | NIST SP 2400-101 ipd | Emerging proposal (comments due 2027-02-08) | 2026-12-09 | [NIST SP 2400-101 ipd (PDF)](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf), [resources](https://www.nist.gov/itl/si-risk-management-framework/si-risk-management-framework-resources) |
+| NCCoE agent identity and authorization project | concept paper, initial public draft | Emerging proposal | 2026-02-05 | [NCCoE project hub](https://pages.nist.gov/nccoe-ai-identity/) |
+| OWASP Top 10 for LLM Applications | 2026 edition | Security guidance | Sep 2026 | [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) |
+| OWASP Top 10 for Agentic Applications | 2026 edition (ASI01 to ASI10) | Security guidance | 2025-12-09 | [OWASP Agentic Top 10](https://genai.owasp.org/top-10-for-agentic-applications-2026/) |
+| OWASP Agentic AI Threats and Mitigations | v1.0 | Security guidance | 2025-02-17 | [OWASP Agentic AI Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/) |
+| ISO/IEC 42001 | 42001:2023 | Ratified standard | Dec 2023 | [ISO/IEC 42001](https://www.iso.org/standard/42001) |
+| ISO/IEC 27001 | 27001:2022 | Ratified standard | 2022 | [ISO/IEC 27001](https://www.iso.org/standard/27001) |
+| OAuth Transaction Tokens | draft-ietf-oauth-transaction-tokens-11 | Internet-Draft (working group) | 2026-07-30 | [draft-ietf-oauth-transaction-tokens](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/) |
+| OAuth Identity and Authorization Chaining Across Domains | draft-ietf-oauth-identity-chaining-17 | Internet-Draft (approved, RFC Editor queue) | 2026-07-19 | [draft-ietf-oauth-identity-chaining](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/) |
+| OAuth 2.1 | draft-ietf-oauth-v2-1-17 | Internet-Draft (working group) | 2026-10-30 | [draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) |
+| WIMSE architecture and related drafts | draft-ietf-wimse-arch-09 and others; no RFCs yet | Internet-Draft (working group) | Aug to Nov 2026 | [WIMSE documents](https://datatracker.ietf.org/wg/wimse/documents/), [draft-ietf-wimse-arch](https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/) |
+| Agent delegation, actor chain, attenuating tokens, evidence binding | several individual drafts | Internet-Draft (individual) | 2026 | individual drafts; search [datatracker.ietf.org](https://datatracker.ietf.org/) |
 
 **Federal naming.** Executive Order 14434 (September 29, 2026) moved federal usage from "artificial intelligence" to "super intelligence". NIST pages published after it use the new term (for example the NCCoE project hub is now titled "Agentic SI"). Documents published earlier keep their titles. Cite each document by the title it carries.
 
@@ -86,7 +87,7 @@ Columns: what the capability needs, what exists today to build it, and the gap. 
 
 | Plane | Capability | Standards and specifications that help | Implementation options | Gap |
 |---|---|---|---|---|
-| Ownership | Accountable owner, custodian, sponsor per agent | none specific; NIST SP 800-53 AC-2 (account managers); ISO/IEC 27001 access control | IGA owner attributes, CMDB, agent registry | No standard attribute set for agent ownership |
+| Ownership | Accountable owner, custodian, sponsor per agent | none specific; [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) AC-2 (account managers); ISO/IEC 27001 access control | IGA owner attributes, CMDB, agent registry | No standard attribute set for agent ownership |
 | Identity foundation | Distinct agent identity | OIDC, OAuth client identity, SPIFFE | IdP app or workload identities, SPIRE | No standard agent identity type; SCIM agent schema only in individual drafts |
 | Identity foundation | Agent registry | SCIM 2.0 (provisioning), individual SCIM agent drafts | IGA, CMDB, custom registry | No standard registry schema (Part 2 proposes a logical one) |
 | Identity foundation | Workload authentication | SPIFFE, mTLS, WIMSE drafts, OAuth client authentication | SPIRE, cloud workload identity | Cross-domain workload identity still in drafts |
@@ -102,7 +103,7 @@ Columns: what the capability needs, what exists today to build it, and the gap. 
 | Runtime governance | Drift and anomaly detection | OWASP guidance | UEBA, SIEM rules; Beacon | No standard |
 | Runtime governance | Containment (terminate, quarantine, revoke) | none | SOAR playbooks, credential revocation; Beacon (DE denies only) | No standard |
 | Runtime governance | Verifiable evidence | WIMSE AIMS draft discusses tamper-evident logs; individual evidence-binding drafts | Append-only and signed logs; Beacon hash-linked signed record (DE audit is unsigned) | No ratified standard for evidence integrity |
-| Resources | Resource-side enforcement | OAuth resource servers, RFC 8707 audience, AuthZEN | API gateways, database and SaaS controls | Resources rarely see the delegating person or task |
-| Cross-cutting | Evidence into governance, SIEM, compliance | NIST AI RMF, ISO/IEC 42001, EU AI Act Art. 12 logging | SIEM, GRC, IGA feeds | No standard event schema for agent decisions |
+| Resources | Resource-side enforcement | OAuth resource servers, [RFC 8707](https://www.rfc-editor.org/info/rfc8707) audience, AuthZEN | API gateways, database and SaaS controls | Resources rarely see the delegating person or task |
+| Cross-cutting | Evidence into governance, SIEM, compliance | NIST AI RMF, ISO/IEC 42001, [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Art. 12 logging | SIEM, GRC, IGA feeds | No standard event schema for agent decisions |
 
 Watchlight rows reflect Beacon (Watchlight-Beacon origin/main) and Developer Edition as checked on 2026-12-09. Re-verify before publishing: Developer Edition limits are stated in its README (containment verbs deny only; audit is value-free, unsigned, and not hash-chained).

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10). Every control is **Proposed**. |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). Every control is **Proposed**. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Used by | [Standards mapping](standards-mapping.md), [Validation cases](validation-cases.md), [Scenarios](scenarios.md), [Enforcement coverage](enforcement-coverage.md), [Implementations](implementations/README.md) |
 
@@ -19,6 +19,45 @@ Fields:
 - **Limits.** What the control does not cover.
 
 Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation, RTG runtime decision, APR approval, CON containment, RES resources, EVD evidence, DSC discovery.
+
+## Assessing a design or an implementation against a control
+
+Four questions are answered separately. A strong answer to one says nothing about the others: a design can support a control fully and still be Proposed and untested.
+
+**Coverage: does the design address the control's objective?**
+
+| Coverage | Meaning |
+|---|---|
+| **Supported by design** | The design addresses the whole objective, under the stated assumptions. |
+| **Partially supported** | The design addresses part of the objective. The missing part is named. |
+| **Conditional** | The design addresses the objective only if a named condition holds (for example, run context reaches the decision point from a trusted source). Until the condition is shown to hold, treat it as partially supported. |
+| **Unsupported** | The design does not address the objective. |
+| **Not applicable** | The objective does not arise in the stated scope (for example, no agent-to-agent calls exist). The reason is stated. |
+| **Not assessed** | Nobody has assessed it. |
+
+**Evidence: what supports the claim?** Used for implementation entries; see [implementations/README.md](implementations/README.md#evidence).
+
+| Evidence classification | Meaning |
+|---|---|
+| **Public documentation** | A publicly accessible description of the capability, without enough to reproduce the claimed behavior independently. |
+| **Public, reproducible evidence** | Public materials with enough instructions, versions, configuration, expected results, and supporting artifacts for an independent party to reproduce the claim. |
+| **Maintainer assertion** | Claimed by the implementation's maintainer, without supporting evidence anyone else can check. |
+| **Private evidence** | Evidence exists but is not available for public inspection. Reviewers who have not inspected it do not treat it as checked. |
+| **No evidence available** | Nothing currently supports the claim. |
+
+Public documentation is not proof that something executed. A maintainer assertion is not independent validation. Source code that is not public is neither evidence for nor against a capability: a commercial implementation can provide reviewable evidence (recorded validation runs, a reviewer's report) without publishing its source.
+
+**Review status: who has checked the claims?**
+
+| Review status | Meaning |
+|---|---|
+| **Unreviewed** | Nobody has checked the claims. |
+| **Maintainer-reviewed** | Checked only by people affiliated with the implementation. |
+| **Independently reviewed** | Checked by a reviewer independent of the implementation, who states what was checked. |
+| **Verification pending** | A review has started and is not finished. |
+| **Stale** | The last verification is more than 12 months old, or the version the claims apply to is no longer current. |
+
+**Maturity: how far has it been proven?** Proposed, Demonstrated, or Validated, as defined in the [architecture](agentic-iam-reference-architecture.md#1-scope-and-status). Demonstrated needs a recorded, reproducible run of the relevant [validation cases](validation-cases.md); Validated needs review of a production deployment by someone other than the implementer.
 
 ## Ownership and accountability
 
@@ -92,7 +131,7 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 - **Test:** inspect the credentials issued for a run: lifetime, audience, scope, and whether they outlive the run.
 - **Expected result:** lifetime within the organization's limit; audience set; credentials not usable after the run ends or is stopped (CON-03).
 - **Evidence:** issuance records linked to run ID.
-- **Limits:** a self-contained token validated locally by a resource stays usable until it expires, even after revocation (RFC 7009 §3).
+- **Limits:** a self-contained token validated locally by a resource stays usable until it expires unless the deployment adds an online check or a revocation signal; RFC 7009 §3 leaves that backend interaction unstandardized and suggests short lifetimes as an alternative.
 
 ### IDF-05 Delegated user context without personal credentials
 
@@ -151,22 +190,22 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 ### DEL-01 Delegation grants are records
 
 - **Requirement:** required outcome.
-- **Objective:** every delegation is a grant record: who delegated, to which agent identity, for which task, with which constraints, until when, and from which parent grant if any.
+- **Objective:** every delegation is a grant record: who delegated, to which agent identity, for which task, with which constraints, until when, and from which parent grant if any. A grant missing a field that its action class requires is invalid and cannot be used. A change to a grant is a **grant amendment**: separately authorized, made by a principal within their own current authority, recorded as a new grant version with the authorizing principal, with prior versions and their evidence kept (see [approval, amendment, and new grants](agentic-iam-reference-architecture.md#approval-amendment-and-new-grants)).
 - **Location:** grant store, authorization server.
-- **Test:** start a delegated run and look up its grant.
-- **Expected result:** grant exists with all fields; the run references it.
-- **Evidence:** grant record.
+- **Test:** start a delegated run and look up its grant; attempt to start a run under a grant with a required field missing; amend a grant and look up its history.
+- **Expected result:** the complete grant exists and the run references it; the incomplete grant is refused; the amendment is a new version naming its authorizing principal, and the prior version is unchanged.
+- **Evidence:** grant record and version history.
 - **Limits:** none beyond the grant store's own integrity.
 
 ### DEL-02 Non-amplification at every hop
 
 - **Requirement:** required outcome (non-amplification). Strict attenuation is an optional pattern.
-- **Objective:** a grant or child run never receives authority its source does not currently hold.
-- **Location:** authorization server or decision point issuing grants.
-- **Test:** request a child grant with a higher limit, a resource outside the parent grant, or a later expiry.
-- **Expected result:** refused, or issued narrowed to the parent's limits, with the narrowing recorded.
-- **Evidence:** grant issuance or refusal record.
-- **Limits:** a subset check on each request does not enforce aggregate limits; see DEL-03.
+- **Objective:** a grant or child run never receives authority its source does not currently hold. This is checked when the grant is issued and again on each action, against the current state of every ancestor in the lineage, because an ancestor can be narrowed, amended, or revoked later. Amending a parent grant upward does not widen existing child grants unless the delegation policy explicitly allows it and the child grant is itself amended.
+- **Location:** authorization server or decision point issuing grants, and the decision point evaluating each action.
+- **Test:** request a child grant with a higher limit, a resource outside the parent grant, or a later expiry; then narrow the parent and attempt an action the child grant still names; then amend the parent upward and attempt an action above the child's own limit.
+- **Expected result:** the request is refused or issued narrowed, with the narrowing recorded; the action outside the narrowed parent is denied; the action above the child's own limit is denied.
+- **Evidence:** grant issuance or refusal record; decision records naming the lineage relied on.
+- **Limits:** a subset check on each request does not enforce aggregate limits; see DEL-03. A record of delegation history (for example nested actor claims) does not by itself show that each ancestor still holds the authority.
 
 ### DEL-03 Aggregate limits are reserved atomically
 
@@ -174,7 +213,7 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 - **Objective:** concurrent use of a shared limit cannot exceed it, and retries do not consume it twice.
 - **Location:** an authoritative ledger consulted by the decision point; optional pattern: reservation with idempotency keys.
 - **Test:** under a $10,000 grant, submit two $6,000 requests at the same time; then retry one of them with the same idempotency key.
-- **Expected result:** one reservation succeeds, the other is denied or held for approval; the retry returns the original result without a second reservation or a second payment.
+- **Expected result:** one reservation succeeds; the other is denied, or held pending without executing. An approval cannot release it: only an authorized grant amendment can raise the limit, after which the pending request is evaluated again. The retry returns the original result without a second reservation or a second payment.
 - **Evidence:** ledger entries with reservation IDs, idempotency keys, and final state.
 - **Limits:** the resource must honor the idempotency key, or the duplicate effect can still occur there.
 
@@ -193,12 +232,13 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 ### RTG-01 Decide consequential actions before they run
 
 - **Requirement:** required outcome.
-- **Objective:** each consequential action is decided before it executes, against current policy, with the action's details and the run's context as inputs. The organization defines which actions are consequential.
+- **Objective:** each consequential action is decided before it executes, against current policy, with the action's details and the run's context as inputs. The organization defines which actions are consequential. The run context the decision relies on (agent identity, run, mandate, task, delegating principal) is bound to the authenticated caller by a source the decision point trusts, so that a caller cannot change the context by asserting different values.
 - **Location:** at least one enforcement point on the action's path that sees the details (see [enforcement coverage](enforcement-coverage.md)).
-- **Test:** attempt a consequential action that policy denies.
-- **Expected result:** it does not reach the resource.
-- **Evidence:** decision record (EVD-01) and no matching resource operation.
-- **Limits:** only actions on mediated paths are decided. Unmediated paths are found by DSC-01 and EVD-03.
+- **Optional patterns for trusted context:** run context held server-side and looked up by an identifier bound to the caller's credential; claims in a token issued by a trusted authorization service; an execution context signed by the orchestrator; authenticated metadata from the orchestration platform. Any mechanism that prevents the caller from substituting context meets the objective.
+- **Test:** attempt a consequential action that policy denies; separately, present a valid credential with altered run or task identifiers.
+- **Expected result:** the denied action does not reach the resource; the altered identifiers are refused or ignored in favor of the trusted context, and the mismatch is recorded.
+- **Evidence:** decision record (EVD-01) and no matching resource operation; record of the context mismatch.
+- **Limits:** only actions on mediated paths are decided. Unmediated paths are found by DSC-01 and EVD-03. Context asserted by the agent alone (for example in request headers it sets) is only as trustworthy as the agent.
 
 ### RTG-02 Fail closed for consequential actions
 
@@ -245,11 +285,11 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 ### APR-02 Approval cannot create authority
 
 - **Requirement:** required outcome.
-- **Objective:** approval satisfies an approval condition on an action the run is otherwise allowed to take. It cannot add an entitlement the agent lacks or exceed the approver's own authority. The requesting principal and the agent cannot approve their own request.
+- **Objective:** approval satisfies an approval condition on an action the run is otherwise allowed to take. It cannot add an entitlement, expand delegated authority, increase a grant's budget, extend a grant's expiry, override an explicit denial, or widen the permitted resources. Those changes need a grant amendment or a new grant (DEL-01). The requesting principal and the agent cannot approve their own request.
 - **Location:** decision point.
-- **Test:** request approval for an action the agent has no entitlement for, and have it approved.
-- **Expected result:** the action is still denied.
-- **Evidence:** decision record showing the missing entitlement.
+- **Test:** request approval for an action the agent has no entitlement for, and have it approved; separately, request approval for a payment larger than the grant's remaining budget, and have it approved.
+- **Expected result:** both actions are still denied (or the second stays pending without executing).
+- **Evidence:** decision records showing the missing entitlement and the exceeded budget.
 - **Limits:** none.
 
 ## Containment
@@ -257,22 +297,22 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 ### CON-01 Stop a run
 
 - **Requirement:** required outcome.
-- **Objective:** an operator can stop one run and its descendants: future actions are denied at enforcement points, and cancellation is requested where the protocol supports it.
-- **Location:** decision point (deny by run ID and lineage), execution environment, protocol cancellation.
-- **Test:** stop a run with a queued child and an outstanding A2A task.
-- **Expected result:** all further actions by the run and children are denied; cancellation is sent; whatever was already accepted is recorded as in flight.
-- **Evidence:** containment record (operator, reason, time); denials; cancellation results.
-- **Limits:** MCP and A2A cancellation are best effort. Work on unmediated paths continues until the workload is terminated.
+- **Objective:** an operator can stop one run and its descendants. Five outcomes are distinct, and an assessment states which are achieved: (1) subsequent actions are denied at enforcement points; (2) queued work does not start; (3) cancellation is requested where the protocol supports it; (4) execution is terminated where the enterprise controls the environment; (5) actions already accepted by a resource are recorded as in flight and settled by reconciliation (EVD-03). (1), (2), and (5) are required; (3) is required where supported; (4) is required where the run can otherwise act on unmediated paths. See [containment semantics](agentic-iam-reference-architecture.md#containment-semantics).
+- **Location:** decision point (deny by run ID and lineage), queue consumers, execution environment, protocol cancellation.
+- **Test:** stop a run with a queued child, an in-flight action, and an outstanding A2A task.
+- **Expected result:** from the time enforcement takes effect, actions by the run and its descendants are denied; the queued child never starts; cancellation is sent and its result recorded; the in-flight action is recorded as in flight; the time between the stop decision and effective enforcement at each point is measured.
+- **Evidence:** containment record (operator, reason, decision time); effective time per enforcement point; denials; cancellation results; in-flight records.
+- **Limits:** MCP and A2A cancellation are cooperative. Work on unmediated paths continues until the workload is terminated or its credentials stop working. A policy denial of one action is not, by itself, evidence that a run was stopped.
 
 ### CON-02 Quarantine an agent
 
 - **Requirement:** required outcome.
-- **Objective:** an operator can block every run of an agent identity, current and future.
-- **Location:** decision point, registry status, credential issuance.
-- **Test:** quarantine an agent with two active runs; start a third.
-- **Expected result:** all actions denied; the third run cannot obtain credentials.
-- **Evidence:** containment record; denials.
-- **Limits:** a third-party agent outside the enterprise's control can only be cut off at the enterprise's boundary (DSC-03).
+- **Objective:** an operator can block every run of an agent identity, current and future. Quarantine covers all existing runs and their queued work, new runs, credential issuance, delegated work under grants to the agent, every enforcement point that decides the agent's actions, and the agent's unmediated paths (through credential revocation, CON-03). Stopping one run is not quarantine.
+- **Location:** decision point, registry status, credential issuance, grant store.
+- **Test:** quarantine an agent with two active runs, one queued job, and one delegated run; start a third run; use one of its existing credentials directly at a resource.
+- **Expected result:** from the time enforcement takes effect, all actions are denied; the queued job does not start; the third run cannot obtain credentials; the direct use is refused where the credential is checked online, and otherwise the exposure window is recorded.
+- **Evidence:** containment record (operator, reason, decision time); effective time per enforcement point; denials; refusals; recorded exposure windows.
+- **Limits:** a third-party agent outside the enterprise's control can only be cut off at the enterprise's boundary (DSC-03). Known propagation delays are recorded, not assumed away.
 
 ### CON-03 Revoke credentials and grants
 
@@ -280,18 +320,18 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 - **Objective:** an operator can revoke the credentials and grants of a run or an agent, and the revocation is propagated to the enforcement points that check them.
 - **Location:** token service (RFC 7009 where supported), credential broker, grant store; propagation optionally through security event sharing (SSF and CAEP).
 - **Test:** revoke; then present the old credential at each resource.
-- **Expected result:** refused wherever the credential is checked online; locally validated tokens are refused after expiry, and the window is recorded.
+- **Expected result:** refused wherever the credential is checked online or a revocation signal has arrived; otherwise refused after expiry. The window from the revocation decision to refusal is measured at each resource and recorded.
 - **Evidence:** revocation record; refusal records.
-- **Limits:** propagation delay (RFC 7009 §2.1).
+- **Limits:** RFC 7009 §2.1 acknowledges a propagation delay between servers and sets no maximum; the actual delay is a property of the deployment and is measured, not assumed. Revocation does not stop work already accepted by a resource.
 
 ### CON-04 Restoration is a decision
 
 - **Requirement:** required outcome.
-- **Objective:** restoring a contained run or agent needs a recorded decision by the role the [RACI](ownership-raci.md) assigns, with a reason.
+- **Objective:** restoring a contained run or agent needs a recorded decision by the role the [RACI](ownership-raci.md) assigns, with a reason. Restoration lifts containment; it does not reinstate revoked credentials or grants, which are issued again through the normal process.
 - **Location:** containment controls.
-- **Test:** attempt to restore a quarantined agent as its custodian alone.
-- **Expected result:** refused unless the custodian holds the restoration role.
-- **Evidence:** restoration record.
+- **Test:** attempt to restore a quarantined agent as its custodian alone; then restore it with the assigned role's decision.
+- **Expected result:** the first attempt is refused unless the custodian holds the restoration role; after the authorized restoration, revoked credentials still fail and new ones must be issued.
+- **Evidence:** refused and accepted restoration records; credential issuance records.
 - **Limits:** none.
 
 ## Enterprise resources
@@ -336,12 +376,12 @@ Prefixes: OWN ownership, IDF identity foundation, EXE execution, DEL delegation,
 - **Test:** delete or edit one record in the middle of a sequence and run verification.
 - **Expected result:** verification reports the gap or change.
 - **Evidence:** verification output.
-- **Limits:** integrity shows a record is unaltered and complete. It does not show the recorded event is true (RFC 5848 §8.1).
+- **Limits:** integrity mechanisms can show that records were not altered and, within a signed sequence, that records are missing or out of order (RFC 5848 §8.5, §8.6). They cannot show that every relevant event was recorded in the first place, or that a recorded event is true: "Any party that controls a private key can sign anything it pleases" (RFC 5848 §8.1).
 
 ### EVD-03 Decisions reconcile with outcomes
 
 - **Requirement:** required outcome.
-- **Objective:** every consequential action reaches a final outcome state (completed, failed, or unknown), and both unmatched sides are detected: allowed actions with no resource outcome, and resource changes with no decision.
+- **Objective:** every consequential action reaches a final outcome state (completed, failed, or unknown), established from resource-side evidence correlated to the decision by a shared identifier, and both unmatched sides are detected: allowed actions with no resource outcome, and resource changes with no decision. An allow decision, or the agent's own report, never marks an action completed.
 - **Location:** reconciliation job over decision records and resource records.
 - **Test:** suppress one resource receipt; separately, make a change at the resource with the agent's credential but outside any enforcement point.
 - **Expected result:** the first is marked unknown and alerted after the window; the second is reported as an unmediated change.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10). Every scenario is a **Proposed** design walkthrough, not a record of a deployment. |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). Every scenario is a **Proposed** design walkthrough, not a record of a deployment. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Controls | Referenced by ID from the [control catalog](control-catalog.md). Tests are in [validation cases](validation-cases.md). |
 
@@ -26,10 +26,10 @@ Four scenarios. The first is developed end to end. The last is a case where the 
 
 - Run A tries to prepare a payment: denied, outside its task scope, though the agent is eligible.
 - Run B tries to submit the batch: denied, no `payments.submit` entitlement. A treasury approver approving the request does not change that (APR-02).
-- Two child runs of run B each reserve $6,000: the second is denied (DEL-03).
+- Two child runs of run B each reserve $6,000: the second is denied, or held pending without executing (DEL-03). A treasury approver approving it does not release it, because approval cannot raise a limit (APR-02). If the accounts payable manager, who owns run B's assigned mandate, raises the batch limit through a recorded change, the pending reservation is evaluated again before it executes; VC-37 tests the same rule for a delegation grant.
 - A prepared payment's amount is changed after approval for a high-value line: the approval no longer matches and the change is denied (APR-01).
 
-**Containment.** The controller sees an unexpected supplier and stops run B (CON-01). Its remaining children are denied at their next action; a payment already accepted by the payment system is recorded as in flight and settled by reconciliation. Restoring requires the controller's decision (CON-04).
+**Containment.** The controller sees an unexpected supplier and stops run B (CON-01). From the time the stop takes effect, its remaining children are denied at their next action and queued work does not start; a payment already accepted by the payment system is recorded as in flight and settled by reconciliation. Restoring requires the controller's decision (CON-04).
 
 **Evidence.** Decision records for every prepare and every denial (EVD-01), the reservation ledger, the payment system's records joined by idempotency key (EVD-03), and the containment record.
 

@@ -1,6 +1,6 @@
 # Implementation entry template
 
-Copy this file to `implementations/<short-name>.md` and fill every field. Write "not stated" rather than leaving a field out. Remove these instructions.
+Copy this file to `implementations/<short-name>.md` and fill every field. Write "not stated" rather than leaving a field out. Remove these instructions. The rules are in [README.md](README.md); they are the same for every entry.
 
 ## Implementation
 
@@ -13,6 +13,7 @@ Copy this file to `implementations/<short-name>.md` and fill every field. Write 
 | License or availability | How someone can obtain it |
 | Public materials | Links to code, documentation, or examples |
 | Submitted by | Name or handle, and affiliation |
+| Submitted on | YYYY-MM-DD |
 | Affiliation disclosure | Relationship between the submitter and the implementation, and between the submitter and the repository's maintainers |
 
 ## Scope and deployment assumptions
@@ -23,9 +24,9 @@ What the implementation covers, where it runs, and what it assumes about the env
 
 One row per control. Use the control IDs from the [control catalog](../control-catalog.md).
 
-| Control | Meets | How | Evidence type | Evidence | Limits | Maturity |
+| Control | Coverage | How | Evidence classification | Evidence | Limits | Maturity |
 |---|---|---|---|---|---|---|
-| e.g. RTG-01 | Fully / Partly / No / Asserted (when the only evidence is a maintainer assertion or private evidence) | One or two sentences, functional | Public, reproducible / Maintainer assertion / Private evidence | Link and version, or "not available to reviewers" | What it does not cover | Proposed / Demonstrated |
+| e.g. RTG-01 | Supported by design / Partially supported / Conditional / Unsupported / Not applicable / Not assessed | One or two sentences, functional. For a maintainer's statement not assessed by the reviewer, start with "Maintainer states:" | Public documentation / Public, reproducible evidence / Maintainer assertion / Private evidence / No evidence available | Link and version, or "not available to reviewers" | What it does not cover | Proposed / Demonstrated / Validated / n/a |
 
 ## Validation runs
 
@@ -38,8 +39,9 @@ Validation cases executed, if any. Leave empty if none.
 
 | | |
 |---|---|
-| Reviewer | Name or handle |
+| Review status | Unreviewed / Maintainer-reviewed / Independently reviewed / Verification pending / Stale |
+| Verified on | YYYY-MM-DD, or "Not verified" |
+| Reviewer | Name or handle, or "None" |
 | Reviewer affiliation | |
 | Independent of the implementation? | Yes / No |
-| Verified on | YYYY-MM-DD |
 | What the reviewer checked | For example: read the public documentation at commit X; ran validation cases Y; did not inspect private code |

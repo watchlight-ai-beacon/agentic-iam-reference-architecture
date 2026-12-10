@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10) |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10) |
 | Part of | [Enterprise Agentic IAM Reference Architecture](../agentic-iam-reference-architecture.md) |
 | Optional | The architecture is complete without this directory. Nothing here is required, recommended, or endorsed by the architecture. |
 
@@ -17,17 +17,38 @@ This directory records how specific implementations meet controls in the [contro
 ## Rules for every entry
 
 1. **One template.** Every entry uses [TEMPLATE.md](TEMPLATE.md). No other format.
-2. **Claims map to control IDs.** Each claim names the control it meets, fully or partly, and says which.
-3. **Limits are required.** Each claim states what it does not cover.
-4. **Evidence is typed.** Each claim names one evidence type:
-   - **Public, reproducible:** anyone can reproduce it from public materials (code, tests, documentation, a runnable example). Give the link and the version or commit.
-   - **Maintainer assertion:** stated by the people who build it; public materials may describe it, but it cannot be reproduced from them.
-   - **Private evidence:** evidence exists but is not available to reviewers. Recorded as such; reviewers do not treat it as checked.
-5. **Maturity follows the architecture's definitions.** A claim is **Demonstrated** only when the relevant [validation cases](../validation-cases.md) were executed from public materials and the run is recorded, by the submitter or a reviewer. Otherwise it is **Proposed**. Nothing is **Validated** without review of a production deployment by someone other than the implementer.
-6. **Reviewer and affiliation are stated.** Who reviewed the entry, their affiliation, and the date. An entry reviewed only by people affiliated with the implementation says so.
-7. **Dated.** Every entry has a verification date. Entries not re-verified for 12 months are marked stale.
+2. **Claims map to control IDs.** Each claim names one control and states its coverage, using the classifications below.
+3. **Limits are required.** Each claim states what it does not cover. Unfavorable findings are not removed; they are corrected only with evidence.
+4. **Evidence is classified.** Each claim names one evidence classification (below) and links or describes the evidence.
+5. **Maturity follows the architecture's definitions.** A claim is **Demonstrated** only when the relevant [validation cases](../validation-cases.md) were executed from public, reproducible materials and the run is recorded, by the submitter or a reviewer. Otherwise it is **Proposed**. Nothing is **Validated** without review of a production deployment by someone independent of the implementer. Claims with coverage Unsupported, Not applicable, or Not assessed carry no maturity (n/a).
+6. **Review is stated, and dated separately from submission.** Each entry records when it was submitted, its review status, the verification date (or "Not verified"), the reviewer and their affiliation, and exactly what the reviewer checked. Reading documentation is recorded as reading documentation, never as running a test. A verification date is never estimated or carried over.
+7. **Stale after 12 months.** An entry whose last verification is more than 12 months old, or whose version is no longer current, is marked Stale.
 8. **No ranking.** Entries are listed alphabetically within each category. No featured entries, scores, badges, logos, or comparisons between entries. Nobody pays to be listed or to be reviewed.
 9. **No marketing.** Plain functional statements only.
+
+### Coverage
+
+Supported by design, Partially supported, Conditional, Unsupported, Not applicable, or Not assessed, as defined in the [control catalog](../control-catalog.md#assessing-a-design-or-an-implementation-against-a-control). A claim the reviewer has not assessed is **Not assessed**, even when the maintainer states it is supported; the maintainer's statement goes in the "How" column and its evidence classification says it is an assertion.
+
+### Evidence
+
+| Classification | Meaning | Counts as |
+|---|---|---|
+| **Public documentation** | A public description of the capability, without enough to reproduce the behavior independently | A description, not proof of execution |
+| **Public, reproducible evidence** | Public materials with enough instructions, versions, configuration, expected results, and artifacts for an independent party to reproduce the claim | Reproducible; Demonstrated once a recorded run exists |
+| **Maintainer assertion** | Claimed by the maintainer without evidence others can check | An assertion, not validation |
+| **Private evidence** | Evidence exists but is not public | Not checked, unless a named reviewer inspected it and says what they saw |
+| **No evidence available** | Nothing currently supports the claim | Nothing |
+
+Source code that is not public is not evidence either way. A commercial implementation can provide reviewable evidence, such as recorded validation runs or an independent reviewer's report, without publishing its source.
+
+### Review status
+
+Unreviewed, Maintainer-reviewed, Independently reviewed, Verification pending, or Stale, as defined in the [control catalog](../control-catalog.md#assessing-a-design-or-an-implementation-against-a-control). These describe who checked the claims; they are independent of coverage, evidence, and maturity.
+
+### Containment claims
+
+A policy that denies an action is evidence of action denial only. It is not evidence that a run was stopped, an agent quarantined, or a delegation subtree contained. A claim for CON-01 or CON-02 states which outcomes in [containment semantics](../agentic-iam-reference-architecture.md#containment-semantics) it achieves.
 
 The same rules apply to entries submitted by the editor's own employer. See [GOVERNANCE.md](../GOVERNANCE.md) for disclosure and recusal.
 

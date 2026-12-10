@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Working draft, version 0.2** (2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
+| Status | **Working draft, version 0.2.1, unreleased** (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
 | Editor | Aldo Pietropaolo, Watchlight AI. See [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made and how affiliations are disclosed. |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with credit. |
 | Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture |
@@ -22,9 +22,11 @@ Every element is marked with one of three maturity labels:
 |---|---|
 | **Proposed** | Recommended pattern, reasoned from standards and practice. Not yet shown working end to end. |
 | **Demonstrated** | Shown working in a reproducible example that anyone can run from public materials, with stated versions and limits, and a recorded run of the relevant [validation cases](validation-cases.md). |
-| **Validated** | Implemented in a production enterprise environment and reviewed by someone other than the implementer. Nothing is in this state in version 0.2. |
+| **Validated** | Implemented in a production enterprise environment and reviewed by someone other than the implementer. Nothing is in this state in version 0.2.1. |
 
-In version 0.2, everything is **Proposed** unless the text says otherwise.
+In version 0.2.1, everything is **Proposed** unless the text says otherwise.
+
+Maturity is one of four separate dimensions used when a design or implementation is assessed against a control: **coverage** (does the design address the objective), **evidence** (what supports the claim), **review status** (who checked it), and **maturity** (how far it has been proven). They are defined in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control). Writing a validation case for every control is design coverage; it is not evidence that any implementation works.
 
 ## 2. Design principles
 
@@ -132,7 +134,7 @@ The decisions and controls applied to individual runs and actions: task-scope de
 
 Key requirements (DEL-01 to DEL-04, RTG-01 to RTG-04, APR-01, APR-02, CON-01 to CON-04):
 - Consequential actions are decided before they execute, against current policy, with the action's details and the run's context as inputs.
-- Approvals are bound to one specific action and its details, are single-use and expiring, cannot be granted by the principal or agent they were raised for, and cannot add authority the run lacks.
+- Approvals are bound to one specific action and its details, are single-use and expiring, cannot be granted by the principal or agent they were raised for, and cannot add authority the run lacks. Raising a limit or widening a grant is a grant amendment, a separate authorized change.
 - An operator can stop a run and its descendants, quarantine an agent across all its runs, and revoke its credentials and grants, and each of those is recorded.
 - Decisions, allowed and refused, produce records linked to the agent identity, the run, the grant, and the delegating principal.
 
@@ -168,7 +170,7 @@ Requirements (EVD-01 to EVD-04):
 - **Correlation.** Records share identifiers: run ID, parent run ID, action ID (one per logical action), attempt ID (one per retry), decision ID, grant ID, approval ID, and an idempotency key or request ID the resource also records. They also name the policy version and definition version.
 - **Trusted sources.** The resource's own record is the stronger evidence of an effect; the agent's report of its own actions is the weakest. Each record names its source.
 - **Gap detection.** Reconciliation flags allowed actions with no outcome (marked unknown, then investigated) and resource changes made with an agent's credentials that have no matching decision (an unmediated path, sent to discovery).
-- **Integrity.** Records are tamper-evident to someone other than their writer. Integrity shows a record is unaltered and complete, not that it is true.
+- **Integrity.** Records are tamper-evident to someone other than their writer. Integrity mechanisms can show that a record is unaltered, who signed it, and that records in a signed sequence are missing. They cannot show that every relevant event was captured in the first place, that a recorded event happened, or that a business outcome occurred; correlation with the resource's own record does that part.
 - **Confidentiality and retention.** No secrets or credentials in evidence. Sensitive arguments are kept as references or keyed hashes. Access and retention follow the data's classification.
 
 ### Cross-cutting: discovery and reconciliation
@@ -205,7 +207,7 @@ Both act at all time scales. An IGA review takes weeks; an IdP refusing a token 
 3. **Grant constraints.** Limits recorded on the grant (amount, recipient, resource, time window, expiry, aggregate budget) are satisfied.
 4. **Task scope.** The action is within the task declared when the run started.
 5. **Parent.** For a child run, the parent run's current effective authority allows the action. A restriction added to the parent after the child started applies to the child from its next action.
-6. **Current policy.** Policy allows the action, or requires approval and a valid approval bound to this action exists (APR-01). Approval satisfies a condition; it never adds an entitlement (APR-02).
+6. **Current policy.** Policy allows the action, or requires approval and a valid approval bound to this action exists (APR-01). Approval satisfies a condition; it never adds authority (APR-02). See [approval, amendment, and new grants](#approval-amendment-and-new-grants).
 7. **Containment.** Neither the run, any ancestor run, nor the agent identity is stopped, quarantined, or revoked.
 8. **Resource.** The resource's own access control allows the request. This is the final decision.
 
@@ -222,6 +224,20 @@ Both act at all time scales. An IGA review takes weeks; an IdP refusing a token 
 
 where *E* is eligibility, *M* is the single applicable mandate (the assigned mandate *A(g)*, or the grant's delegated authority, itself bounded by the principal's current authority), *C* the grant constraints, *T* the task scope, *P* current policy, and *X* everything removed by containment. For a root run, the parent term is omitted. *M* is never *A(g) ∪ D*. The resource then applies its own check *R(x)* to the final request. Set intersection describes per-action limits only; aggregate limits need state (next section).
 
+### Approval, amendment, and new grants
+
+Three operations can look alike to a user. They are different, and only the last two can change authority.
+
+| Operation | What it does | What it cannot do | Required |
+|---|---|---|---|
+| **Action approval** (APR-01, APR-02) | Satisfies a policy condition for one action that is already within the run's effective authority | Add an entitlement; expand delegated authority; increase a grant's budget; extend a grant's expiry; override an explicit denial; widen the permitted resources | Bound to the action's exact details, single-use, expiring, not given by the requester or the agent |
+| **Grant amendment** (DEL-01, DEL-02) | Changes an existing delegation grant: a higher budget, a later expiry, another resource | Exceed the amending principal's own current authority; widen existing child grants by itself | Explicit authorization for the amendment; the authorizing principal recorded; a new grant version, with earlier versions and their evidence kept; the grant's constraints evaluated again; a stated treatment of existing child grants; a fresh decision before any pending action runs |
+| **New delegation grant** (DEL-01) | Establishes new authority through a separately authorized delegation | Continue an expired or revoked grant, unless that continuation is itself explicitly authorized and recorded as a new grant | The same fields and checks as any grant |
+
+An assigned mandate follows the same rule: its limits change only through a recorded change by the role that owns it, never through an action approval.
+
+Changing a parent grant does not change its children. A child grant amended upward is a separate amendment, allowed only where the delegation policy permits it and authorized by a principal who holds the authority. A parent grant narrowed or revoked limits its children from their next action (DEL-02, DEL-04).
+
 ### Non-amplification and strict attenuation
 
 - **Non-amplification (required):** a grant or child run receives authority equal to or narrower than its source's current authority. DEL-02.
@@ -232,7 +248,7 @@ A subset check on each request cannot enforce an aggregate limit. Example: a gra
 Prevention (DEL-03) needs an authoritative ledger for the grant's budget and an atomic reserve step before the action:
 
 1. Child 1 reserves $6,000 with idempotency key *k1*. The ledger atomically checks $6,000 ≤ $10,000 remaining and records the reservation. Remaining: $4,000.
-2. Child 2 tries to reserve $6,000 with *k2*. $6,000 > $4,000: denied, or held for an approval that raises the budget within the delegator's own authority.
+2. Child 2 tries to reserve $6,000 with *k2*. $6,000 > $4,000: denied, or held pending without executing. An action approval cannot release it, because approval cannot increase the grant's budget. If a principal who holds the authority amends the grant to a higher budget (a new grant version), the pending request is evaluated again against the amended grant before anything executes.
 3. Child 1's payment completes: the reservation is committed. If it fails, the reservation is released. If the outcome is unknown, the reservation is held until reconciliation settles it.
 4. Child 1 retries after a timeout with the same key *k1*. The ledger returns the existing reservation and the resource, given the same idempotency key, returns the original result. No second reservation, no second payment.
 
@@ -256,14 +272,31 @@ These are different mechanisms with different guarantees.
 
 | Mechanism | What it does | What it does not do |
 |---|---|---|
-| Cooperative cancellation | Asks the receiver to stop. MCP: servers "SHOULD" stop and "MAY ignore" the notification. A2A CancelTask: "success is not guaranteed." | Does not stop a receiver that ignores it or has already finished |
+| Cooperative cancellation | Asks the receiver to stop. MCP: servers "SHOULD" stop and "MAY ignore" a cancellation; on Streamable HTTP a client disconnect counts as cancellation. A2A CancelTask: "success is not guaranteed." | Does not stop a receiver that ignores it or has already finished; a request treated as cancelled may already have had effects |
 | Expiry | A grant or credential stops being valid at a set time, enforced at the next check | Does not stop an action already accepted |
-| Revocation | Withdraws a grant or credential (RFC 7009 for OAuth tokens) | Has a propagation delay; locally validated tokens stay usable until they expire |
+| Revocation | Withdraws a grant or credential (RFC 7009 for OAuth tokens) | Takes effect only where it is checked. RFC 7009 acknowledges a propagation delay and sets no maximum; a self-contained token validated locally stays usable until it expires unless the deployment adds an online check or a revocation signal. Does not stop work already running |
 | Denial of future actions | Enforcement points deny every action from the run and its descendants | Covers mediated paths only |
 | Process termination | The execution environment stops the workload | Does not reach work already sent to remote agents or resources |
 | Subtree containment | Applies denial, revocation, and termination to a run and all its descendants, through enforcement points that do not depend on the agents cooperating | Does not reverse committed effects |
 
 After any of these, some work may still be in flight: requests already accepted by a resource, tasks at remote agents that ignored cancellation, tokens cached at resource servers, and actions on unmediated paths. Containment records each as in flight, and reconciliation (EVD-03) settles its final state. Reversing a committed effect, such as a payment, is a business process (a refund, a correction) with its own authority; containment does not claim it.
+
+### Containment semantics
+
+The same words are used across the controls, scenarios, validation cases, and implementation entries with these meanings. Each row states an outcome, not a mechanism; any mechanism that achieves the outcome meets it.
+
+| Operation | Target | Intended outcome | Future actions | Active execution | Queued work | Descendants | Credentials | Possible residual exposure | Required evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| **Action denial** | One action | This action does not run | Unaffected; each is decided on its own | Unaffected | Unaffected | Unaffected | Unaffected | None for this action on a mediated path | Decision record (EVD-01) |
+| **Suspension** | An agent identity (lifecycle) | The agent does not start new work while a lifecycle question is settled, for example a departed owner (OWN-02) | New runs refused | As the suspension decision states; for security reasons use quarantine | Does not start | No new children | No new issuance | Runs allowed to finish | Lifecycle record with who decided and why |
+| **Run termination (stop)** | One run and its descendants (CON-01) | The run takes no further action | Denied | Cancellation requested; terminated where the environment is controlled | Does not start | Denied from their next action | Revoked where issued per run (CON-03) | Actions already accepted; remote work that ignores cancellation; unmediated paths until terminated | Containment record; effective time per point; denials; cancellation results; in-flight records |
+| **Agent quarantine** | An agent identity, all runs (CON-02) | No run of the agent acts | Denied for every run | As run termination, for every run | Does not start | Denied | No new issuance; existing revoked (CON-03) | As run termination; locally validated credentials until refused or expired | Containment record; per-point effective time; refusals; exposure windows |
+| **Delegation subtree containment** | A run or grant and everything derived from it | No action under the subtree, without relying on the agents' cooperation | Denied | Terminated or denied at enforcement points independent of the agents | Does not start | Included | Revoked for the subtree | As run termination | Containment record naming the subtree; denials across it |
+| **Grant revocation** | A delegation grant and grants derived from it (DEL-04) | No further action under the grant | Denied | Denied from the next action | Denied when it starts | Derived grants revoked | Credentials tied to the grant revoked | Actions already accepted | Revocation record; denials citing the grant |
+| **Credential revocation** | A credential (CON-03) | The credential stops being accepted | Refused where the credential is checked online, or once a revocation signal reaches the checker | Work holding the credential fails at its next check | Fails when it presents the credential | Unaffected unless their credentials are revoked too | Revoked | Locally validated credentials, until expiry or a revocation signal | Revocation record; refusals; measured window |
+| **Restoration** | A contained run or agent (CON-04) | Containment is lifted by a recorded decision | Decided normally again | None resumes by itself | Starts only if re-submitted | Only those named in the decision | Not reinstated; issued again | None | Restoration record with role, reason, and scope |
+
+**Time matters, and is measured rather than assumed.** A containment record distinguishes the time of the administrative decision from the time enforcement became effective at each point. Actions accepted by a resource before that time are recorded as in flight; actions authorized but not yet executed are denied when they reach an enforcement point after that time; an enforcement point that cannot be reached is recorded as not yet effective; outcomes nobody can confirm are marked unknown (EVD-03). The architecture sets no universal latency limit. Each organization sets its own exposure limit per action class, justifies it, and measures it ([validation cases](validation-cases.md) record the measured window).
 
 ## 5. Control plane, data plane, trust boundaries
 
@@ -301,13 +334,25 @@ Every capability can be built from patterns most enterprises already have. For e
 ## 8. Versioning
 
 - Semantic: **0.x** while working draft; **1.0** when Part 10 is published and the architecture is reviewed.
-- MINOR for a new deliverable or plane change; PATCH for corrections.
+- MINOR for a new deliverable or plane change; PATCH for corrections and clarifications (written *0.x.y*).
+- Consistency checks run with `python3 scripts/validate_architecture.py` (see [CONTRIBUTING](CONTRIBUTING.md)).
 - Every version has a date and a changelog entry. The public page shows the version, the date, and what changed.
 - A version is released when the editor tags it and the web edition shows it. Until then it is marked unreleased.
 - Published articles are not rewritten to match a later version; the architecture links to them and notes what changed since.
 
 ## Changelog
 
+- **0.2.1 (unreleased; prepared 2026-12-10).** A corrective release of 0.2. No plane, control ID, or license changes.
+  - Assessment vocabulary: coverage, evidence classification, review status, and maturity defined as separate dimensions in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control).
+  - Approval, grant amendment, and new grants separated; the $10,000 budget example corrected (an approval cannot raise a budget; an authorized amendment can, followed by a fresh decision); parent amendments do not widen child grants. Updated APR-02, DEL-01, DEL-02, DEL-03, the glossary, the RACI, and the scenarios.
+  - Containment semantics table and timing rules; CON-01, CON-02, and CON-04 state their outcomes separately; a policy denial is not evidence of a stopped run.
+  - RTG-01 requires run context bound to the caller by a trusted source; EVD-03 requires resource-side outcome evidence.
+  - The [implementation pattern](implementation-pattern-existing-iam.md) now assesses each control separately instead of claiming broad coverage.
+  - Validation cases VC-23 to VC-41 added, so every control has at least one case; a traceability table separates design coverage from execution.
+  - Standards statements re-scoped against the primary texts (see the standards mapping changelog).
+  - Implementation rules: five evidence classifications, review status, and coverage, applied identically to every entry; submission date separated from verification date.
+  - Governance distinguishes editorial policy from repository settings and records the v0.2 waiver.
+  - A standard-library consistency check (`scripts/validate_architecture.py`) and a read-only workflow that runs it on pull requests.
 - **0.2 (2026-12-10).**
   - Product descriptions moved out of the architecture into [implementations/](implementations/README.md), with one template and review rules for every implementation; added a product-independent [implementation pattern](implementation-pattern-existing-iam.md) and [GOVERNANCE.md](GOVERNANCE.md).
   - Standards mapping re-checked against primary texts; corrected the descriptions of RFC 9700 §2.3, RFC 9396 §9, RFC 8693 §4.1, and A2A versioning; added RFC 7009, RFC 5848, RFC 8707, SSF and CAEP, MCP cancellation, and exact links for the SCIM and delegation drafts; replaced generic status labels with each publisher's designation; read the SCIM agent drafts and four individual delegation drafts; re-checked OpenID Connect (also ISO/IEC 26131:2024), SPIFFE and SPIRE, NIST, NCCoE, and OWASP entries; added the ANSI NGAC standard numbers cited by NIST SP 800-178; scoped gap statements to the documents reviewed; removed the federal naming paragraph.

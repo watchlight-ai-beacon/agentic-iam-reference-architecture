@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10). **Proposed.** |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). **Proposed.** |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), plane 1 |
 | Series | The RACI matrix is Part 1's deliverable. The Part 1 article (published 2026-12-09) did not include it; this is the first draft, and the article stays as published. |
 | Controls | OWN-01 to OWN-03, IDF-03, IDF-06, DEL-01, CON-01 to CON-04, DSC-02, DSC-03 |
@@ -26,6 +26,7 @@ Roles, as defined in the [glossary](agentic-iam-glossary.md):
 | Change the definition (new tool, new resource, new model) | C | R | | A | C | C | C |
 | Assign or increase an entitlement | A | R | | C | R | I | C |
 | Grant delegated authority for a task | I | | A/R | | | | |
+| Amend a delegation grant (higher limit, later expiry, other resources), within the amending principal's own authority | I | | A/R | C | | | |
 | Certify access (periodic review) | A | C | | I | R | C | C |
 | Grant an exception (shared account, standing secret, uninspectable agent) | C | R | | A | C | C | C |
 | Emergency containment (stop, quarantine, revoke) | I | C | I | I | R | A | I |

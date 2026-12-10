@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). **Proposed.** A design, not a record of a deployment. Every assessment below is a design walkthrough; nothing has been executed. |
+| Status | Working draft, version 0.2.1 (2026-12-10). **Proposed.** A design, not a record of a deployment. Every assessment below is a design walkthrough; nothing has been executed. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), section 7 |
 | Scenario | [Invoice and payment processing](scenarios.md#1-invoice-and-payment-processing) |
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). Describes how the project works today and what is proposed. |
+| Status | Working draft, version 0.2.1 (2026-12-10). Describes how the project works today and what is proposed. |
 | Applies to | Everything in this repository |
 
 ## Current editorial authority

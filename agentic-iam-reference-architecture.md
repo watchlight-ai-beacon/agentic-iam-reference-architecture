@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Working draft, version 0.2.1, unreleased** (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
+| Status | **Working draft, version 0.2.1** (2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
 | Editor | Aldo Pietropaolo, Watchlight AI. See [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made and how affiliations are disclosed. |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with credit. |
 | Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture |
@@ -342,7 +342,7 @@ Every capability can be built from patterns most enterprises already have. For e
 
 ## Changelog
 
-- **0.2.1 (unreleased; prepared 2026-12-10).** A corrective release of 0.2. No plane, control ID, or license changes.
+- **0.2.1 (2026-12-10).** A corrective release of 0.2. No plane, control ID, or license changes.
   - Assessment vocabulary: coverage, evidence classification, review status, and maturity defined as separate dimensions in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control).
   - Approval, grant amendment, and new grants separated; the $10,000 budget example corrected (an approval cannot raise a budget; an authorized amendment can, followed by a fresh decision); parent amendments do not widen child grants. Updated APR-02, DEL-01, DEL-02, DEL-03, the glossary, the RACI, and the scenarios.
   - Containment semantics table and timing rules; CON-01, CON-02, and CON-04 state their outcomes separately; a policy denial is not evidence of a stopped run.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10) |
+| Status | Working draft, version 0.2.1 (2026-12-10) |
 | Sources checked | Per row, in the "Checked" column. Rows checked on 2026-12-10 were read in the primary text named; rows still dated 2026-12-09 were not re-read for version 0.2 or 0.2.1 (the publishers refused automated access). |
 | Maintained with | [Reference architecture](agentic-iam-reference-architecture.md), [Glossary](agentic-iam-glossary.md), [Control catalog](control-catalog.md) |
 
@@ -166,4 +166,4 @@ Columns: the capability, its controls, what helps today, the implementation patt
 
 ## Changes
 
-- **0.2.1 (unreleased; prepared 2026-12-10).** Re-read against the primary texts on 2026-12-10. RFC 7009: removed "a known propagation limit"; the RFC acknowledges a delay and sets no maximum (§2.1), and locally validated tokens stay usable only where no online check or revocation signal is added (§3). RFC 5848: replaced "arrived complete and in order" with what a verifier can detect (§8.4 to §8.6) and its dependence on signature-group configuration (§4.2.3). RFC 9700 §2.3 described as a recommendation (SHOULD). RFC 9396 §9: the obligation is on the authorization server to make details available; enforcement is the resource server's role. MCP: added the Streamable HTTP rule that a client disconnect is cancellation. A2A: added §7.6.2 and §7.6.4. SCIM agent drafts: four of five expired. SSF and CAEP: receiver duties proposed only in WIMSE AIMS §11. NIST AI 600-1 date taken from the publication page; OWASP rows no longer state version labels not shown on the publisher's page. Workload identity moved from "IETF RFCs and OpenID" to project specifications. Gap statements scoped to the specifications reviewed.
+- **0.2.1 (2026-12-10).** Re-read against the primary texts on 2026-12-10. RFC 7009: removed "a known propagation limit"; the RFC acknowledges a delay and sets no maximum (§2.1), and locally validated tokens stay usable only where no online check or revocation signal is added (§3). RFC 5848: replaced "arrived complete and in order" with what a verifier can detect (§8.4 to §8.6) and its dependence on signature-group configuration (§4.2.3). RFC 9700 §2.3 described as a recommendation (SHOULD). RFC 9396 §9: the obligation is on the authorization server to make details available; enforcement is the resource server's role. MCP: added the Streamable HTTP rule that a client disconnect is cancellation. A2A: added §7.6.2 and §7.6.4. SCIM agent drafts: four of five expired. SSF and CAEP: receiver duties proposed only in WIMSE AIMS §11. NIST AI 600-1 date taken from the publication page; OWASP rows no longer state version labels not shown on the publisher's page. Workload identity moved from "IETF RFCs and OpenID" to project specifications. Gap statements scoped to the specifications reviewed.

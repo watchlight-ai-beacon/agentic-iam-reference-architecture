@@ -13,3 +13,4 @@
 - [ ] Terms match the glossary (new terms added there first); controls referenced by ID
 - [ ] Maturity labels are honest (Proposed, Demonstrated, Validated)
 - [ ] Nothing confidential; examples use synthetic data
+- [ ] `python3 scripts/validate_architecture.py` reports no errors

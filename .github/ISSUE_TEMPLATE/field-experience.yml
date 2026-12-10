@@ -5,7 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Short answers are fine. Leave out names of your organization, customers, people, and internal systems, and anything you are not cleared to share. The editor may paraphrase your answers into the architecture and will credit you as you choose.
+        Short answers are fine. The editor may paraphrase your answers into the architecture and will credit you as you choose.
+
+        **This issue is public.** Anyone can read it, and it shows your GitHub account. Choosing "Anonymous" below only means the documents will not name you; it does not make this issue anonymous. If your account would identify your employer and that is a problem, do not use this form.
+
+        **Before you write, sanitize.** Leave out the names of your organization, customers, partners, people, vendors you use, and internal systems; hostnames, account or tenant IDs, and anything you are not cleared to share. Describe patterns, not incidents: "a payments agent's token outlived the run by hours" rather than what happened to whom. Round numbers and describe the environment in general terms ("regional bank, about 5,000 staff").
   - type: dropdown
     id: area
     attributes:
@@ -45,7 +49,7 @@ body:
     attributes:
       label: How should we credit you?
       options:
-        - Anonymous
+        - Anonymous in the documents (this issue still shows my account)
         - GitHub username
         - Name (tell us in a comment)
         - Name and organization (tell us in a comment)
@@ -56,5 +60,5 @@ body:
     attributes:
       label: Confirmation
       options:
-        - label: This contains nothing confidential, and I may share it under CC BY 4.0.
+        - label: This contains nothing confidential, I understand this issue is public and shows my account, and I may share it under CC BY 4.0.
           required: true

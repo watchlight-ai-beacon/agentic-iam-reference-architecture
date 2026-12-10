@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10). **Proposed.** |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10). **Proposed.** |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), section 5 |
 | Controls | RTG-01, RTG-02, CON-01, RES-01, EVD-03 in the [control catalog](control-catalog.md) |
 
@@ -22,7 +22,7 @@ No single place can see and stop everything an agent does. This matrix compares 
 - **At least two.** RTG-01 needs a point that sees the action's details and the run's context (usually a framework hook or MCP server). Independence needs a point the agent cannot skip (gateway, MCP server, resource, or execution environment). One point can satisfy both for some actions, for example an MCP server that receives run context in a verified token.
 - **Same policy, several places.** Where two points decide the same action, they should evaluate the same policy version (RTG-03) so that a deny at one is not an allow at the other.
 - **The resource decides last.** Upstream points can deny; only the resource can confirm an effect. Its records close the loop (RES-02, EVD-03).
-- **Execution environment for containment.** Stopping a run's future actions (CON-01) is reliable only where the run cannot bypass the point: termination in the execution environment and revocation at resources back up denials at hooks.
+- **Execution environment for containment.** Stopping a run's future actions (CON-01) is reliable only where the run cannot bypass the point: termination in the execution environment and revocation at resources back up denials at hooks. A denial at one point is action denial, not containment; see [containment semantics](agentic-iam-reference-architecture.md#containment-semantics).
 - **Reconciliation finds what was missed.** Changes at a resource with no matching decision show an unmediated path (EVD-03), which goes to discovery (DSC-01).
 
 ## SaaS case: partial coverage

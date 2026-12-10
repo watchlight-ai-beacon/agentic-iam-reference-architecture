@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (2026-12-10) |
+| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10) |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Rule | Articles, pages, and diagrams use these terms with these meanings. If a term is needed that is not here, add it here first. |
 
@@ -33,7 +33,8 @@ The point of this glossary is to keep six things apart that are often blurred: *
 - **Mandate.** The basis on which a run acts: either the agent's **assigned** mandate or one **delegation grant**. A run has exactly one.
 - **Assigned authority.** The authority granted to the agent identity itself, for work it does on its own (scheduled or event-driven work under its own mandate).
 - **Delegated authority.** Authority the agent exercises because a principal granted it for a task. It can never exceed the delegating principal's own current authority.
-- **Delegation grant.** The record of one delegation: who delegated, to which agent, for which task, with which constraints, until when, and the parent grant it was narrowed from, if any. A grant is the unit that can be narrowed, audited, and revoked. Grants derived from one another form a grant lineage.
+- **Delegation grant.** The record of one delegation: who delegated, to which agent, for which task, with which constraints, until when, and the parent grant it was narrowed from, if any. A grant is the unit that can be narrowed, audited, amended, and revoked. Grants derived from one another form a grant lineage. A grant missing a field its action class requires is invalid.
+- **Grant amendment.** A separately authorized change to an existing delegation grant (for example a higher budget or a later expiry), made by a principal within their own current authority and recorded as a new grant version; earlier versions and their evidence are kept. An amendment to a parent grant does not change its child grants. Not an approval. See [approval, amendment, and new grants](agentic-iam-reference-architecture.md#approval-amendment-and-new-grants).
 - **Task scope.** The task declared when a run starts, expressed as the action classes and resources it needs.
 - **Effective execution authority.** What a specific run may actually do at a specific moment: the intersection of the agent's eligibility, its one applicable mandate, the grant's constraints, the declared task scope, the parent run's current authority, and current policy, minus anything removed by containment, with the resource's own decision applied last. This is what runtime authorization evaluates. See [effective authority](agentic-iam-reference-architecture.md#effective-authority).
 - **Non-amplification.** A delegation or child run never receives more authority than its source currently holds. Equal is allowed.
@@ -48,10 +49,12 @@ The point of this glossary is to keep six things apart that are often blurred: *
 - **Action.** One logical operation a run intends against a resource: a tool call, API call, query, or write, with its arguments. Retrying it does not create a new action.
 - **Execution attempt.** One try at performing an action. An action can have several attempts; they share the action's idempotency key.
 - **Authorization decision.** The result of evaluating one action against policy at one decision point: allow, deny, or require approval, with the reason, the policy version, and the inputs it relied on. An action can have several decisions (several enforcement points, or a re-evaluation after approval).
-- **Approval.** A person's decision that satisfies an approval requirement for one action, bound to that action's exact details, single-use, and expiring. An approval cannot add authority the run lacks.
+- **Approval (action approval).** A person's decision that satisfies an approval requirement for one action that is already within the run's effective authority, bound to that action's exact details, single-use, and expiring. An approval cannot add an entitlement, expand delegated authority, raise a budget, extend an expiry, override an explicit denial, or widen the permitted resources; those need a grant amendment or a new grant.
 - **Resource outcome.** What the resource reports happened for an attempt: accepted, completed, failed, or nothing (unknown).
 - **Runtime evidence.** The records of decisions, approvals, attempts, outcomes, and containment actions, linked by shared identifiers to the agent identity, the run, the grant, and the delegating principal. Evidence is verifiable when someone other than its writer can check that it is complete and unaltered. Integrity does not make a record true; correlation with the resource's own record is what links a decision to a real change.
-- **Containment state.** The current enforcement status of an agent identity (active, quarantined, revoked) or of a run (active, stopped). Every change is a recorded containment event with a named operator and reason; the events form the history.
+- **Containment state.** The current enforcement status of an agent identity (active, suspended, quarantined, revoked) or of a run (active, stopped). Every change is a recorded containment or lifecycle event with a named operator and reason; the events form the history. The operations that change it (action denial, suspension, run termination, agent quarantine, subtree containment, grant and credential revocation, restoration) are defined in [containment semantics](agentic-iam-reference-architecture.md#containment-semantics).
+- **Suspension.** A lifecycle hold on an agent identity, for example while a departed owner is replaced: no new runs or credentials until it is lifted. Quarantine is the security operation; suspension is administrative.
+- **Exposure window.** The measured time between a containment or revocation decision and the moment it takes effect at a given enforcement point or resource. Each organization sets and justifies its own limit per action class.
 - **Discovery observation.** A record that an agent, tool, account, or credential was seen in use, with the source and time. Reconciliation compares observations with the registry.
 
 ## Logical object model

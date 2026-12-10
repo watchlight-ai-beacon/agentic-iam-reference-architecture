@@ -40,3 +40,13 @@ The architecture is licensed under [CC BY 4.0](LICENSE). By contributing, you ag
 ## Conduct
 
 Be direct, specific, and respectful. Critique the architecture, not the people discussing it.
+
+## Checking consistency
+
+Before opening a pull request, run the consistency check from the repository root:
+
+```
+python3 scripts/validate_architecture.py
+```
+
+It needs only Python 3.9 or later, with no packages to install. It reports **errors** (which fail the check: unknown or duplicate IDs, a control with no validation case, broken links or anchors, invalid classifications, missing implementation fields, mismatched versions, product names in the core documents) and **warnings** (worth a look, but not failures). The same check runs on every pull request.

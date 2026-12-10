@@ -12,7 +12,7 @@ Every implementation is reviewed under the same rules: see implementations/READM
 
 **Public materials** (links):
 
-**Claims** (one per control ID: meets fully, partly, or not; how; evidence type: public and reproducible, maintainer assertion, or private; limits):
+**Claims** (one per control ID: coverage (supported by design, partially supported, conditional, unsupported, not applicable, not assessed); how; evidence classification (public documentation, public reproducible evidence, maintainer assertion, private evidence, no evidence available); limits):
 
 **Validation cases run, if any** (case, date, version, result):
 

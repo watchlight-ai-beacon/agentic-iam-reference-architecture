@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased). Every case is a **design walkthrough**; none has been executed against an implementation for this repository. |
+| Status | Working draft, version 0.2 (2026-12-10). Every case is a **design walkthrough**; none has been executed against an implementation for this repository. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Controls | [Control catalog](control-catalog.md) |
 

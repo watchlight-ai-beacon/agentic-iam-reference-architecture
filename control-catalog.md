@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased). Every control is **Proposed**. |
+| Status | Working draft, version 0.2 (2026-12-10). Every control is **Proposed**. |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Used by | [Standards mapping](standards-mapping.md), [Validation cases](validation-cases.md), [Scenarios](scenarios.md), [Enforcement coverage](enforcement-coverage.md), [Implementations](implementations/README.md) |
 

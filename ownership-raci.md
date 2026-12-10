@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased). **Proposed.** |
+| Status | Working draft, version 0.2 (2026-12-10). **Proposed.** |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), plane 1 |
 | Series | The RACI matrix is Part 1's deliverable. The Part 1 article (published 2026-12-09) did not include it; this is the first draft, and the article stays as published. |
 | Controls | OWN-01 to OWN-03, IDF-03, IDF-06, DEL-01, CON-01 to CON-04, DSC-02, DSC-03 |

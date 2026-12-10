@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased). **Proposed.** |
+| Status | Working draft, version 0.2 (2026-12-10). **Proposed.** |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), section 5 |
 | Controls | RTG-01, RTG-02, CON-01, RES-01, EVD-03 in the [control catalog](control-catalog.md) |
 

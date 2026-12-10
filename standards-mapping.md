@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2 (unreleased) |
+| Status | Working draft, version 0.2 (2026-12-10) |
 | Sources checked | Per row, in the "Checked" column. Rows checked on 2026-12-10 were read in the primary text named; rows still dated 2026-12-09 were not re-read for version 0.2. |
 | Maintained with | [Reference architecture](agentic-iam-reference-architecture.md), [Glossary](agentic-iam-glossary.md), [Control catalog](control-catalog.md) |
 

@@ -1,0 +1,60 @@
+name: Field experience (anonymized)
+description: Tell us how your organization handles agents today, in a few minutes. No writing for the documents needed.
+labels: ["field-experience"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Short answers are fine. Leave out names of your organization, customers, people, and internal systems, and anything you are not cleared to share. The editor may paraphrase your answers into the architecture and will credit you as you choose.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area?
+      options:
+        - Ownership and accountability
+        - Identity foundation (IdP, IGA, PAM, secrets)
+        - Agent execution and delegation
+        - Runtime decisions, approval, containment
+        - Resources and evidence
+        - Discovery and inventory
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today?
+      description: The controls or process you use, in general terms.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What does not work, or what does the architecture get wrong?
+    validations:
+      required: false
+  - type: input
+    id: context
+    attributes:
+      label: Context (optional)
+      description: Industry and rough size, e.g. "regional bank, 5,000 staff"
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How should we credit you?
+      options:
+        - Anonymous
+        - GitHub username
+        - Name (tell us in a comment)
+        - Name and organization (tell us in a comment)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This contains nothing confidential, and I may share it under CC BY 4.0.
+          required: true

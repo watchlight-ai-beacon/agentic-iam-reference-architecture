@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2.1, unreleased (prepared 2026-12-10; the last released version is 0.2 of 2026-12-10) |
+| Status | Working draft, version 0.2.1 (2026-12-10) |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md) |
 | Rule | Articles, pages, and diagrams use these terms with these meanings. If a term is needed that is not here, add it here first. |
 

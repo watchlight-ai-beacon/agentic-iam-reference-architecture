@@ -4,7 +4,7 @@ A practical, vendor-neutral architecture for extending enterprise identity infra
 
 It answers one question: **how do we extend the IAM, PAM, and IGA we already operate to govern AI agents, and how do we know the controls worked?**
 
-**Status: working draft.** The last released version is 0.2 (2026-12-10). The text here is version 0.2.1, unreleased: a corrective release. This is a proposed architecture. It is not an industry standard, and it is not endorsed by NIST or any standards body. Each element is labeled Proposed, Demonstrated, or Validated so readers can see how far it has been proven.
+**Status: working draft, version 0.2.1 (2026-12-10).** A corrective release of 0.2. This is a proposed architecture. It is not an industry standard, and it is not endorsed by NIST or any standards body. Each element is labeled Proposed, Demonstrated, or Validated so readers can see how far it has been proven.
 
 Web edition: https://www.watchlight.ai/resources/agentic-iam-reference-architecture
 

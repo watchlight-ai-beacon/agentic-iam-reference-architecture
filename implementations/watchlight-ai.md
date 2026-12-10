@@ -4,7 +4,7 @@ This entry follows the same [template](TEMPLATE.md) and rules as every other ent
 
 **Disclosure.** Watchlight AI maintains this repository and employs its editor. This entry was prepared by Watchlight AI. No one independent of Watchlight AI has reviewed it. See [GOVERNANCE.md](../GOVERNANCE.md).
 
-**Version 0.2.1 restatement (affiliated change, pending public comment).** This entry was restated under the 0.2.1 rules: claims that rested on reading the README are now classified as public documentation, not reproducible evidence; coverage uses the shared classifications; containment claims state which outcomes they reach; submission and verification dates are separate. No claim was raised. Under [GOVERNANCE.md](../GOVERNANCE.md) this change stays open for public comment before it is merged.
+**Version 0.2.1 restatement (affiliated change, pending public comment).** This entry was restated under the 0.2.1 rules: claims that rested on reading the README are now classified as public documentation, not reproducible evidence; coverage uses the shared classifications; containment claims state which outcomes they reach; submission and verification dates are separate. No claim was raised. This affiliated change was merged without the 14-day comment period, as recorded in [GOVERNANCE.md](../GOVERNANCE.md#kinds-of-change-and-the-review-each-needs); comment on it remains open through issues.
 
 ## 1. Watchlight Developer Edition
 

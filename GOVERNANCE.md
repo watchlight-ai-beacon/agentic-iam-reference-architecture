@@ -33,7 +33,10 @@ These are different things. The policy is what the editor commits to; the settin
 
 **Waivers.** The editor may shorten the period only for editorial and substantive changes, and must say why in the pull request. Affiliated, architectural, and governance changes are not waived.
 
-**Record of exceptions.** Version 0.2 (pull request #7) was merged the same day, without the 14-day period for affiliated changes; the reasons are recorded on the pull request. That is the only exception so far.
+**Record of exceptions.**
+
+- Version 0.2 (pull request #7) was merged the same day, without the 14-day period for affiliated changes. The reasons are recorded on the pull request.
+- Version 0.2.1 (pull request #13) was merged the same day by administrator bypass, without the 14-day period its affiliated, architectural, and governance changes call for. It introduced the waiver rule above, which applies from the next change. The reasons are recorded on the pull request. Comment on every part of it remains open through issues, and any change that comments lead to ships in a later version.
 
 ## Proposed independent review
 

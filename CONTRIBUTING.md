@@ -2,27 +2,36 @@
 
 Thank you for helping shape the Enterprise Agentic IAM Reference Architecture. The most useful contributions come from people who run identity, security, and platform programs and can say where the architecture matches what they see, and where it does not.
 
-## What helps most
+## Ways to contribute
 
-- **Corrections**: a term used inconsistently, a claim that is wrong, a standard whose status has changed.
-- **Gaps**: a responsibility the architecture misses, or an enforcement point or trust boundary it does not cover.
-- **Evidence**: how your organization handles a capability today, described without naming confidential systems or customers.
-- **Standards status**: a draft that moved, was renamed, or was published. Link the primary source (rfc-editor.org, datatracker.ietf.org, openid.net, nist.gov, and so on), not a summary of it.
+| You have | Use | Effort |
+|---|---|---|
+| Experience from your organization, anonymized | "Field experience" issue template. Short answers are fine; the editor turns them into text and credits you as you choose | A few minutes |
+| A correction (a wrong claim, an inconsistent term, a standard that moved) | "Correction" or "Standards status update" issue, or a small pull request | Small |
+| A proposal (a missing responsibility, a control, a test, a change to the planes) | "Proposal" issue first, then a pull request | Medium |
+| An implementation that meets some controls | "Implementation submission" issue, or a pull request adding a file to [implementations/](implementations/README.md) from [the template](implementations/TEMPLATE.md) | Medium |
 
-## How to contribute
+## How a change is made
 
-1. **Open an issue first** for anything beyond a small correction, using the template that fits. Agreeing on the change before writing it saves everyone time.
+1. **Open an issue first** for anything beyond a small correction. Agreeing on the change before writing it saves everyone time.
 2. **Send a pull request** for the change. Keep it to one topic.
-3. Every pull request is reviewed by the editor. Accepted changes go into the next version and are listed in the changelog.
-4. You are credited in the README and in the changelog. Say in your pull request how you want to be named: your name, your name and organization, or your GitHub username only. Your employer is never named without your say-so.
+3. The editor reviews every pull request and gives a public reason for accepting or declining it. See [GOVERNANCE.md](GOVERNANCE.md) for disclosure, recusal, dissent, and appeals.
+4. Accepted changes go into the next version and are listed in the changelog.
+
+## Credit
+
+You are credited in the README and in the changelog, using the attribution you choose: your name, your name and organization, your GitHub username only, or anonymous. Your employer is never named without your say-so.
 
 ## Rules for content
 
-- **Vendor neutral.** Describe responsibilities and capabilities, not products. Do not add vendor names, product comparisons, or marketing language.
-- **Primary sources only.** Cite the specification, the standard, or the official publication. Quote it word for word and name the section.
-- **Say what is proven.** Label an element Proposed, Demonstrated, or Validated. Do not present a proposal as established practice.
+- **Vendor neutral in the architecture.** The architecture, controls, scenarios, and tests describe responsibilities, outcomes, and functional patterns. Product names belong only in [implementations/](implementations/README.md). Standards, protocols, and cited publications are named.
+- **Disclose affiliations.** Say if you or your employer builds or sells something the change affects.
+- **Cite primary sources.** Cite the specification, standard, or official publication, with the section. A precise paraphrase is fine. Use exact wording only inside quotation marks, and when you quote, quote word for word.
+- **Status from the publisher.** Use the status the publisher gives (see the [standards mapping](standards-mapping.md#how-to-read-the-status-column)), with the date you checked. Do not advance a check date without re-reading the source.
+- **Say what is proven.** Label an element Proposed, Demonstrated, or Validated using the definitions in the [architecture](agentic-iam-reference-architecture.md#1-scope-and-status). Do not present a proposal as established practice.
 - **Use the glossary.** Use terms with the meanings in [the glossary](agentic-iam-glossary.md). If a new term is needed, add it there first.
-- **Nothing confidential.** No customer names, internal system names, credentials, or anything covered by an agreement with your employer.
+- **Use control IDs.** Refer to controls by their IDs in the [control catalog](control-catalog.md). Never reuse or renumber an ID.
+- **Nothing confidential.** No customer names, internal system names, real credentials, personal data, or anything covered by an agreement with your employer, in examples or in submissions. Use synthetic data.
 
 ## Terms
 

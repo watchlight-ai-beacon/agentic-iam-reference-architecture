@@ -300,7 +300,7 @@ The same words are used across the controls, scenarios, validation cases, and im
 
 ## 5. Control plane, data plane, trust boundaries
 
-- **Control plane:** the registry, policy administration, entitlement catalog, grant store, approval workflow, and containment controls. Changes here are administrative and recorded.
+- **Control plane:** the registry, policy administration, entitlement catalog, grant store, approval workflow, and containment controls. Changes here are administrative and recorded. The control plane is itself a target: an attacker, an insider, or an agent that can change it can undo containment without touching the enforcement points. Changes are made only by the assigned roles and never by an agent (CON-05), and each enforcement point reports the state it actually enforces, so the gap between decision and enforcement is measured (CON-06).
 - **Data plane:** the agent's actions and the enforcement points that see them. Decisions are made here, per action.
 - **Enforcement points can sit in several places**, and most enterprises will use more than one: inside the agent or framework, at a gateway, at MCP servers, at the resource, and in the execution environment. Each sees different context and can be bypassed in different ways. The [enforcement coverage matrix](enforcement-coverage.md) compares them. The architecture recommends at least one point that sees the action's details and the run's context, and one that does not depend on the agent's own cooperation.
 - **Trust boundaries** to mark on any deployment diagram: between the agent's model and its tools (untrusted input enters here); between the agent and the enforcement point; between your tenant and a third-party or SaaS agent; between trust domains when authority crosses organizations.
@@ -342,6 +342,8 @@ Every capability can be built from patterns most enterprises already have. For e
 
 ## Changelog
 
+- **Unreleased.**
+  - Two containment controls for the control plane itself: CON-05 (control plane changes are authorized and attributable; no agent can change its own policy, grants, or containment; enforcement points accept only authenticated updates) and CON-06 (each enforcement point reports the state it enforces, reconciled against the intended state, so time to effective containment is measured per point). Validation cases VC-42 to VC-46. RACI row and separation-of-duties rules for changing agent policy; the implementation pattern assesses both controls.
 - **0.2.1 (2026-12-10).** A corrective release of 0.2. No plane, control ID, or license changes.
   - Assessment vocabulary: coverage, evidence classification, review status, and maturity defined as separate dimensions in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control).
   - Approval, grant amendment, and new grants separated; the $10,000 budget example corrected (an approval cannot raise a budget; an authorized amendment can, followed by a fresh decision); parent amendments do not widen child grants. Updated APR-02, DEL-01, DEL-02, DEL-03, the glossary, the RACI, and the scenarios.

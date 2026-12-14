@@ -66,7 +66,7 @@ No single company should write this alone. It needs the people who run identity,
 - **Propose** a change, including to the planes themselves.
 - **Submit an implementation** (existing controls, framework features, in-house systems, open-source projects, or products) under the [same rules for everyone](implementations/README.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), and the [guides](guides/README.md) for step-by-step help for contributors, reviewers, triagers, and collaborators, including links for people new to GitHub.
 
 ## Contributors
 

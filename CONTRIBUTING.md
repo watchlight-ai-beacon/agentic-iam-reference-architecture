@@ -4,6 +4,8 @@ Thank you for helping shape the Enterprise Agentic IAM Reference Architecture. T
 
 ## Ways to contribute
 
+New to GitHub, or want step-by-step instructions for your role? See the [guides](guides/README.md).
+
 | You have | Use | Effort |
 |---|---|---|
 | Experience from your organization, anonymized | "Field experience" issue template. Short answers are fine; the editor turns them into text and credits you as you choose | A few minutes |

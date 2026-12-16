@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Working draft, version 0.2.1** (2026-12-10). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
+| Status | **Working draft, version 0.2.2** (2026-12-16). Proposed architecture. Not an industry standard, and not endorsed by NIST or any standards body. |
 | Editor | Aldo Pietropaolo, Watchlight AI. See [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made and how affiliations are disclosed. |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with credit. |
 | Web edition | https://www.watchlight.ai/resources/agentic-iam-reference-architecture |
@@ -22,9 +22,9 @@ Every element is marked with one of three maturity labels:
 |---|---|
 | **Proposed** | Recommended pattern, reasoned from standards and practice. Not yet shown working end to end. |
 | **Demonstrated** | Shown working in a reproducible example that anyone can run from public materials, with stated versions and limits, and a recorded run of the relevant [validation cases](validation-cases.md). |
-| **Validated** | Implemented in a production enterprise environment and reviewed by someone other than the implementer. Nothing is in this state in version 0.2.1. |
+| **Validated** | Implemented in a production enterprise environment and reviewed by someone other than the implementer. Nothing is in this state in version 0.2.2. |
 
-In version 0.2.1, everything is **Proposed** unless the text says otherwise.
+In version 0.2.2, everything is **Proposed** unless the text says otherwise.
 
 Maturity is one of four separate dimensions used when a design or implementation is assessed against a control: **coverage** (does the design address the objective), **evidence** (what supports the claim), **review status** (who checked it), and **maturity** (how far it has been proven). They are defined in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control). Writing a validation case for every control is design coverage; it is not evidence that any implementation works.
 
@@ -342,6 +342,7 @@ Every capability can be built from patterns most enterprises already have. For e
 
 ## Changelog
 
+- **0.2.2 (2026-12-16).** An editorial release of 0.2.1. Standards mapping: removed a paragraph that listed sources not yet re-read; each of those rows keeps its own check date and note. No other text, plane, control ID, or license changes.
 - **0.2.1 (2026-12-10).** A corrective release of 0.2. No plane, control ID, or license changes.
   - Assessment vocabulary: coverage, evidence classification, review status, and maturity defined as separate dimensions in the [control catalog](control-catalog.md#assessing-a-design-or-an-implementation-against-a-control).
   - Approval, grant amendment, and new grants separated; the $10,000 budget example corrected (an approval cannot raise a budget; an authorized amendment can, followed by a fresh decision); parent amendments do not widen child grants. Updated APR-02, DEL-01, DEL-02, DEL-03, the glossary, the RACI, and the scenarios.

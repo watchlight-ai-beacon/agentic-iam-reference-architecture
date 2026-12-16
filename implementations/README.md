@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Working draft, version 0.2.1 (2026-12-10) |
+| Status | Working draft, version 0.2.2 (2026-12-16) |
 | Part of | [Enterprise Agentic IAM Reference Architecture](../agentic-iam-reference-architecture.md) |
 | Optional | The architecture is complete without this directory. Nothing here is required, recommended, or endorsed by the architecture. |
 

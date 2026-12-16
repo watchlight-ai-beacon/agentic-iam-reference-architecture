@@ -74,7 +74,6 @@ Pinned text is the exact document read. For drafts, the status link shows where 
 | ISO/IEC 27001 | [27001:2022](https://www.iso.org/standard/27001) | ISO/IEC International Standard | 2022 | same | 2026-12-09 (iso.org refused automated access on 2026-12-10; not re-checked) |
 | EU AI Act | [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | EU regulation | 2024 | same | 2026-12-09 (EUR-Lex returned a bot challenge on 2026-12-10; not re-checked) |
 
-**Not yet verified from a primary page** (do not cite these as fact until checked): the exact ISO/IEC 27001:2022 Annex A control wording (the text is paywalled); the current editions of ISO/IEC 42001 and 27001 and the EU AI Act text as of 2026-12-10 (both sites refused automated access); the current ANSI status of INCITS 499 and 526; whether OWASP has published Agentic Threats and Mitigations v1.1 as a document.
 
 ## What each one does for agents, and where it stops
 

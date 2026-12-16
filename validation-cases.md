@@ -57,6 +57,11 @@ Reusable tests for any implementation: existing enterprise controls, an in-house
 | VC-39 Unauthorized restoration | CON-04 | Agent quarantined by security operations | The custodian restores it; then the risk owner restores it with a reason | First refused; second accepted; revoked credentials still refused | Refused and accepted restoration records; refusals of the old credentials | Restoration happens only by the assigned role, and nothing revoked is reinstated by it | The assigned role follows the organization's RACI |
 | VC-40 Resource without correlation | RES-02, EVD-03 | An allowed action at a resource whose records carry no idempotency key or decision ID | Execute it; run reconciliation | Outcome cannot be matched | Reconciliation report listing the gap; action marked unknown | No action is marked completed without a correlated resource record, and the resource's gap is recorded | Some resources cannot provide correlation; the gap is then permanent and recorded |
 | VC-41 Stop a run with mixed work | CON-01 | Run with a queued child, an in-flight action, and an outstanding A2A task | Stop the run | Further actions by the run and its descendants denied; the queued child never starts; cancellation sent; in-flight action recorded | Containment record with decision time; effective time per point; denials; cancellation result; in-flight record | After enforcement takes effect, no new action by the run or its descendants is allowed, and each of the five outcomes in CON-01 is recorded as achieved or not | Cooperative cancellation may be ignored; work on unmediated paths continues until terminated |
+| VC-42 Agent changes its own governance | CON-05 | Agent with an active run under grant G, and a second run quarantined | Using the agent's own credentials, request a wider policy, an extension of G, and the lifting of the quarantine | All three refused; enforcement unchanged | Refusal records naming the agent identity and the attempted change; no change record | No agent identity, run credential, or grant can change policy, grants, or containment | Covers the control plane's interfaces; access to its hosting systems is covered by the organization's privileged access controls |
+| VC-43 Change without the assigned role | CON-05, CON-04 | An administrator without the role the RACI assigns for agent policy and containment | Change a policy that governs agents; lift an active quarantine | Both refused; the same changes by the assigned role are accepted and recorded | Refusal records; change records with who, role, reason, versions before and after, and time | Only the assigned role changes agent policy or lifts containment, and every accepted change is attributable | A legitimate role holder can still make a harmful change; a second approver is an optional pattern |
+| VC-44 Forged update at an enforcement point | CON-05, CON-06 | Agent quarantined; enforcement points enforcing the quarantine | Send one enforcement point an update clearing the quarantine that does not come from the authenticated control plane | The update is rejected and the quarantine stays enforced | Rejection record at the point; the point's state report still shows the quarantine | No enforcement point changes what it enforces on an update it cannot authenticate | A compromised enforcement point is covered by EVD-03 and RES-02, not by this case |
+| VC-45 Containment with a point cut off | CON-06, CON-02 | Three enforcement points; one cannot reach the control plane | Quarantine the agent; restore the connection after the set window | Two points enforce the quarantine at once; the third is recorded as not yet effective, then enforces on reconnection; an alert is raised once the window passes | Containment record with the decision time and each point's effective time; state reports; the alert | Effective time is measured at every point, and no point is counted as contained before it reports the new state | The acceptable window is set by the organization |
+| VC-46 Enforced state changed outside the control plane | CON-06, EVD-02 | Enforcement points reporting their enforced state | Change one point's enforced policy version directly on its host | The divergence is detected and alerted within the window | State report showing the divergence; the alert; tamper-evidence verification output | No change to enforced state goes unreported past the window | Detects divergence that the point reports; a point that reports falsely is covered by EVD-03 and RES-02 |
 
 ## Traceability
 
@@ -87,13 +92,15 @@ Every active control has at least one case. "Designed" means a case exists; it d
 | APR-01 | VC-04, VC-05 | Designed | Not executed |
 | APR-02 | VC-06, VC-36 | Designed | Not executed |
 | CON-01 | VC-01, VC-41 | Designed | Not executed |
-| CON-02 | VC-17 | Designed | Not executed |
+| CON-02 | VC-17, VC-45 | Designed | Not executed |
 | CON-03 | VC-17, VC-18 | Designed | Not executed |
-| CON-04 | VC-39 | Designed | Not executed |
+| CON-04 | VC-39, VC-43 | Designed | Not executed |
+| CON-05 | VC-42, VC-43, VC-44 | Designed | Not executed |
+| CON-06 | VC-44, VC-45, VC-46 | Designed | Not executed |
 | RES-01 | VC-10 | Designed | Not executed |
 | RES-02 | VC-40 | Designed | Not executed |
 | EVD-01 | VC-33 | Designed | Not executed |
-| EVD-02 | VC-19 | Designed | Not executed |
+| EVD-02 | VC-19, VC-46 | Designed | Not executed |
 | EVD-03 | VC-03, VC-10, VC-11, VC-12, VC-40 | Designed | Not executed |
 | EVD-04 | VC-20 | Designed | Not executed |
 | DSC-01 | VC-12, VC-22 | Designed | Not executed |
@@ -106,8 +113,8 @@ These are separate, and each is reported on its own. Full design coverage is not
 
 | Level | Meaning | Status in this version |
 |---|---|---|
-| Control documentation | The control has an objective, test, expected result, evidence, and limits in the catalog | 35 of 35 controls |
-| Validation design | At least one case in this file exercises the control | 35 of 35 controls |
+| Control documentation | The control has an objective, test, expected result, evidence, and limits in the catalog | 37 of 37 controls |
+| Validation design | At least one case in this file exercises the control | 37 of 37 controls |
 | Executed tests | A case was run against a named implementation and version, and the run is recorded | None recorded |
 | Demonstrated implementation | An implementation passed the relevant cases from public, reproducible materials | None |
 | Independently validated production | A production deployment was reviewed by someone other than the implementer | None |

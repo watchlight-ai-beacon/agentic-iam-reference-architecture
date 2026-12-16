@@ -334,6 +334,26 @@ Public documentation is not proof that something executed. A maintainer assertio
 - **Evidence:** refused and accepted restoration records; credential issuance records.
 - **Limits:** none.
 
+### CON-05 Control plane changes are authorized and attributable
+
+- **Requirement:** required outcome. Requiring a second person for changes that weaken containment or widen authority is an optional pattern.
+- **Objective:** containment works only if the control plane that holds it cannot be changed by the wrong party. The control plane is the policy, grants, entitlements, registry status, containment state, and enforcement point configuration that decide what agents may do (see [control plane, data plane, trust boundaries](agentic-iam-reference-architecture.md#5-control-plane-data-plane-trust-boundaries)). Changes to it are made only by authenticated people or services holding the role the [RACI](ownership-raci.md) assigns for that change, through an interface that records each change. No agent identity, run credential, or delegation grant can change the control plane, including the agent's own policy, grants, or containment. Enforcement points accept policy and containment updates only from a control plane they can authenticate; they reject anything else and keep enforcing the state they hold. A change that lifts, narrows, or exempts an active containment is a restoration and follows CON-04.
+- **Location:** policy administration, grant store, entitlement catalog, registry, containment controls, and the channel that delivers policy and containment state to enforcement points.
+- **Test:** with an agent's own credentials, try to widen its policy, extend its grant, and lift its quarantine. As an administrator without the assigned role, try to change a policy that governs agents. Send an enforcement point a policy or containment update that does not come from the authenticated control plane.
+- **Expected result:** all are refused, enforcement is unchanged, and each refusal is recorded. An authorized change is recorded with who made it, the role used, the reason, the versions before and after, and the time.
+- **Evidence:** change records and refusal records, kept tamper-evident (EVD-02); the policy version each later decision relied on (RTG-03).
+- **Limits:** a person who legitimately holds the role can still make a harmful change; a second approver and review of change records reduce that risk without removing it. Privileged access to the systems that host the control plane (databases, hosts, signing keys) is governed by the organization's privileged access controls, not by this control; tampering through that access is detected by EVD-02 and CON-06, not prevented here.
+
+### CON-06 Enforced state is reported and reconciled
+
+- **Requirement:** required outcome.
+- **Objective:** the organization can show, for each enforcement point, which policy version and containment state the point is actually enforcing and since when. Each enforcement point reports this state, and the reports are compared with the control plane's intended state. This measures the time from a containment decision to effective enforcement at each point. A point that is unreachable or behind is recorded as not yet effective. A point whose enforced state differs from the intended state is alerted within the organization's set window.
+- **Location:** enforcement points (report); containment controls and the evidence pipeline (compare and alert).
+- **Test:** quarantine an agent while one enforcement point cannot reach the control plane, then restore the connection. Separately, change the state one enforcement point enforces without going through the control plane.
+- **Expected result:** the containment record shows the decision time and each point's effective time; the cut-off point is shown as not yet effective until it reports the new state; the changed point is reported as diverging from the intended state and alerted within the window.
+- **Evidence:** per-point state reports (policy version, containment state, time); the containment record with effective times; divergence alerts.
+- **Limits:** a report is only as trustworthy as the point that makes it. A compromised point can report a state it does not enforce, so outcome reconciliation (EVD-03) and resource records (RES-02) remain the independent check. Points the organization does not operate, such as a third-party agent's own controls, are covered only at the enterprise boundary (DSC-03).
+
 ## Enterprise resources
 
 ### RES-01 Resources keep their own control

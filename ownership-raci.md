@@ -5,7 +5,7 @@
 | Status | Working draft, version 0.2.1 (2026-12-10). **Proposed.** |
 | Part of | [Enterprise Agentic IAM Reference Architecture](agentic-iam-reference-architecture.md), plane 1 |
 | Series | The RACI matrix is Part 1's deliverable. The Part 1 article (published 2026-12-09) did not include it; this is the first draft, and the article stays as published. |
-| Controls | OWN-01 to OWN-03, IDF-03, IDF-06, DEL-01, CON-01 to CON-04, DSC-02, DSC-03 |
+| Controls | OWN-01 to OWN-03, IDF-03, IDF-06, DEL-01, CON-01 to CON-05, DSC-02, DSC-03 |
 
 R: responsible (does the work). A: accountable (decides; exactly one per row). C: consulted. I: informed.
 
@@ -31,6 +31,7 @@ Roles, as defined in the [glossary](agentic-iam-glossary.md):
 | Grant an exception (shared account, standing secret, uninspectable agent) | C | R | | A | C | C | C |
 | Emergency containment (stop, quarantine, revoke) | I | C | I | I | R | A | I |
 | Restore after containment | C | R | | A | C | C | I |
+| Change runtime policy or containment rules that govern agents | C | C | | A | R | C | I |
 | Transfer ownership | A (new owner) | C | | I | R | | I |
 | Retire an agent | A | R | | I | R | I | I |
 | Resolve a discovery finding (register, restrict, exception, retire) | A | R | | C | R | C | I |
@@ -41,6 +42,8 @@ Roles, as defined in the [glossary](agentic-iam-glossary.md):
 - An entitlement increase is approved by the business owner, never by the custodian alone.
 - A delegating principal can grant only authority they currently hold (non-amplification), and cannot approve an action that their own grant's approval rule requires someone else to approve.
 - Nobody approves an exception to a control that they are the subject of.
+- No agent identity holds a role in this table. An agent cannot change its own policy, grants, or containment (CON-05).
+- The technical custodian of an agent cannot change the runtime policy or containment rules that govern that agent; the change is made by IAM and decided by the risk owner.
 - Restoration after a security containment needs the risk owner's decision, with security operations consulted, so the person who would benefit from restoring is not the one deciding alone.
 
 ## Emergency authority

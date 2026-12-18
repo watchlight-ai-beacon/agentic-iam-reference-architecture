@@ -72,7 +72,7 @@ None yet.
 
 ### Open-source projects
 
-None yet.
+- [mcp-authscan](mcp-authscan.md): MCP authorization-boundary assessment with signed, recomputable reports, and mcp-siu deterministic forensics. Submitted by the maintainer.
 
 ### Commercial products
 
